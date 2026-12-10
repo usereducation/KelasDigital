@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kelas Digital - CBT</title>
+<title>Kelas Digital - Informatika Kelas 9</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1e3a8a">
 <meta name="apple-mobile-web-app-title" content="Kelas Digital">
@@ -12,15 +12,15 @@
 body{background:#f1f5f9}
 .top{background:#1e3a8a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .btn{border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}
-.btn-blue{background:#2563eb;color:#fff}.btn-green{background:#16a34a;color:#fff}.btn-yellow{background:#eab308;color:#111}.btn-red{background:#dc2626;color:#fff}.btn-gray{background:#e2e8f0}.btn-teal{background:#0f766e;color:#fff}
+.btn-blue{background:#2563eb;color:#fff}.btn-green{background:#16a34a;color:#fff}.btn-yellow{background:#eab308;color:#111}.btn-red{background:#dc2626;color:#fff}.btn-gray{background:#e2e8f0}.btn-teal{background:#0f766e;color:#fff}.btn-purple{background:#7c3aed;color:#fff}
 .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin:12px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin-top:6px}
 label{font-size:13px;font-weight:700;color:#334155}
-.flex{display:flex;gap:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.flex{display:flex;gap:10px;flex-wrap:wrap}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 @media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr 1fr}}
 .login{max-width:420px;margin:40px auto}.center{text-align:center}
 .badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800}
-.badge-green{background:#dcfce7;color:#166534}.badge-red{background:#fee2e2;color:#991b1b}.badge-yellow{background:#fef9c3;color:#854d0e}.badge-blue{background:#dbeafe;color:#1e40af}.badge-pink{background:#fce7f3;color:#9d174d}
+.badge-green{background:#dcfce7;color:#166534}.badge-red{background:#fee2e2;color:#991b1b}.badge-yellow{background:#fef9c3;color:#854d0e}.badge-blue{background:#dbeafe;color:#1e40af}.badge-pink{background:#fce7f3;color:#9d174d}.badge-purple{background:#ede9fe;color:#5b21b6}
 .cbt{display:grid;grid-template-columns:1fr 280px;gap:12px;padding:12px}
 @media(max-width:800px){.cbt{grid-template-columns:1fr}}
 .timer{font-size:22px;font-weight:900;background:#fff;color:#dc2626;padding:6px 12px;border-radius:10px}
@@ -32,52 +32,83 @@ label{font-size:13px;font-weight:700;color:#334155}
 .kotak.done{background:#2563eb;color:#fff}.kotak.ragu{background:#eab308;color:#111}.kotak.now{outline:3px solid #000}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}
 .hidden{display:none}.stat{background:#eff6ff;border-radius:12px;padding:12px;text-align:center}.stat b{font-size:22px;display:block}
-.kelas-card{border-radius:14px;padding:14px;color:#fff;cursor:pointer}.kelas-card small{opacity:.9}
+.kelas-card{border-radius:14px;padding:14px;color:#fff;cursor:pointer}
 .siswa-item{display:flex;gap:12px;align-items:center;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:10px}
 .avatar{width:48px;height:48px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0}
 .nav{display:flex;gap:8px;overflow-x:auto;padding:0 12px}.nav button{white-space:nowrap}
+.tugas-item{border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-box{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
 <div id="page-login" class="login"><div class="card center">
-<div style="font-size:44px">💻</div><h2>Kelas Digital - CBT</h2><p style="color:#64748b;font-size:13px;margin:6px 0 14px">Computer Based Test • Kelas 9 • Guru & Siswa</p>
-<div style="text-align:left"><label>Username</label><input id="in-user" placeholder="Guru atau andi 9a" value="Guru">
+<div style="font-size:44px">💻</div><h2>Kelas Digital</h2><p style="color:#64748b;font-size:13px;margin:6px 0 14px">Informatika Kelas 9 • CBT & Tugas</p>
+<div style="text-align:left"><label>Username</label><input id="in-user" value="Guru">
 <label>Password</label><input id="in-pass" type="password" value="guru123">
 <label>Masuk Sebagai</label><select id="in-role"><option value="guru">Guru</option><option value="siswa">Siswa</option></select>
 <label>Kelas (Siswa)</label><select id="in-kelas"><option>9A</option><option>9B</option><option>9C</option><option>9D</option><option>9E</option><option>9F</option><option>9G</option><option>9H</option><option>9I</option><option>9J</option></select>
-<button class="btn btn-blue" style="width:100%;margin-top:14px" onclick="login()">Masuk ke CBT →</button></div>
+<button class="btn btn-blue" style="width:100%;margin-top:14px" onclick="login()">Masuk →</button></div>
 <p style="font-size:12px;color:#94a3b8;margin-top:12px">Guru: Guru / guru123<br>Siswa: andi 9a / siswa123 • dewi 9e / siswa123</p></div></div>
 
 <!-- DASHBOARD -->
 <div id="page-dash" class="hidden">
-<div class="top"><b>💻 Kelas Digital CBT</b><span id="top-user"></span><button class="btn btn-red" onclick="logout()">Logout</button></div>
+<div class="top"><b>💻 Kelas Digital • Informatika 9</b><span id="top-user"></span><button class="btn btn-red" onclick="logout()">Logout</button></div>
 <div class="card"><h3 id="hello"></h3><p id="sub" style="color:#64748b;font-size:13px"></p><div id="stats" class="grid2" style="margin-top:12px"></div></div>
 <div class="nav">
-<button class="btn btn-blue" onclick="showMenu('kelas')">🏫 Kelas 9A-9J</button>
-<button class="btn btn-teal" onclick="showMenu('ujian')">📝 Ujian CBT</button>
-<button class="btn btn-green" onclick="showMenu('siswa')">👥 Siswa Per Kelas</button>
-<button class="btn btn-yellow" onclick="showMenu('hasil')">🏆 Hasil & Ranking</button>
+<button class="btn btn-blue" onclick="showMenu('dashboard')">🏠 Dashboard</button>
+<button class="btn btn-teal" onclick="showMenu('kelas')">🏫 Kelas 9A-9J</button>
+<button class="btn btn-purple" onclick="showMenu('tugas')">📝 Tugas Informatika</button>
+<button class="btn btn-green" onclick="showMenu('ujian')">💻 Ujian CBT</button>
+<button class="btn btn-yellow" onclick="showMenu('pengumuman')">📢 Pengumuman</button>
+<button class="btn btn-gray" onclick="showMenu('hasil')">🏆 Hasil & Nilai</button>
 </div>
 
-<!-- KELAS -->
-<div id="menu-kelas">
-<div class="card"><h3>🏫 Kelas 9A - 9J</h3><p style="font-size:13px;color:#64748b">Klik kelas untuk lihat nama & identitas siswa di kelas itu</p>
-<div class="grid3" id="kelas-list" style="margin-top:12px"></div></div>
-<div id="siswa-per-kelas"></div>
-<div id="tambah-siswa-area"></div>
+<div id="menu-dashboard"><div class="card"><h3>📚 Informatika Kelas 9 - Materi</h3><p style="font-size:13px;color:#64748b">Fokus: Berpikir Komputasional • Algoritma • Pemrograman • Jaringan • Data</p>
+<div class="grid2" style="margin-top:12px">
+<div class="stat" style="background:#ede9fe"><b>1. Berpikir Komputasional</b><span style="font-size:12px">Dekomposisi, Pola, Abstraksi, Algoritma</span></div>
+<div class="stat" style="background:#dbeafe"><b>2. Algoritma & Pemrograman</b><span style="font-size:12px">Scratch, Python, Flowchart</span></div>
+<div class="stat" style="background:#dcfce7"><b>3. Jaringan Komputer</b><span style="font-size:12px">Internet, Keamanan Digital</span></div>
+<div class="stat" style="background:#fef9c3"><b>4. Data & Analisis</b><span style="font-size:12px">Spreadsheet, Visualisasi Data</span></div>
+</div></div>
+<div id="dashboard-tugas-preview"></div>
 </div>
 
-<!-- UJIAN -->
+<div id="menu-kelas" class="hidden"><div class="card"><h3>🏫 Kelas 9A - 9J</h3><p style="font-size:13px;color:#64748b">Klik kelas untuk lihat nama & identitas siswa</p><div class="grid3" id="kelas-list" style="margin-top:12px"></div></div><div id="siswa-per-kelas"></div><div id="tambah-siswa-area"></div></div>
+
+<div id="menu-tugas" class="hidden">
+<div class="card"><h3>📝 Tugas Informatika Kelas 9</h3><p style="font-size:13px;color:#64748b">Guru bisa Tambah, Edit, Hapus. Siswa bisa Kumpulkan.</p>
+<div id="tugas-guru-form"></div>
+<div style="margin-top:12px" class="flex"><button class="btn btn-gray" onclick="filterTugas('semua')">Semua</button><button class="btn btn-blue" onclick="filterTugas('9A')">9A</button><button class="btn btn-blue" onclick="filterTugas('9E')">9E</button><button class="btn btn-blue" onclick="filterTugas('Semua 9')">Semua 9</button><select id="filter-mapel" onchange="renderTugas()" style="width:auto"><option value="semua">Semua Mapel</option><option value="Informatika">Informatika</option><option value="IPA">IPA</option><option value="Matematika">Matematika</option></select></div>
+<div id="tugas-list"></div></div>
+</div>
+
 <div id="menu-ujian" class="hidden"><div id="guru-area"></div><div id="siswa-area"></div></div>
-
-<!-- HASIL -->
+<div id="menu-pengumuman" class="hidden"><div class="card"><h3>📢 Pengumuman Kelas</h3><div id="pengumuman-list"></div><div id="pengumuman-form"></div></div></div>
 <div id="menu-hasil" class="hidden"><div id="hasil-area"></div><div id="pembahasan-area"></div></div>
-
-<!-- SISWA -->
-<div id="menu-siswa" class="hidden"><div id="semua-siswa-area"></div></div>
 </div>
+
+<!-- MODAL EDIT / TAMBAH TUGAS -->
+<div id="modal-tugas" class="hidden"><div class="modal"><div class="modal-box">
+<h3 id="modal-tugas-title">Tambah Tugas</h3>
+<label>Judul Tugas</label><input id="t-judul" placeholder="Membuat Flowchart Algoritma">
+<label>Mata Pelajaran</label><select id="t-mapel"><option>Informatika</option><option>IPA</option><option>Matematika</option><option>Bahasa Indonesia</option><option>IPS</option></select>
+<label>Kelas</label><select id="t-kelas"><option>9A</option><option>9B</option><option>9C</option><option>9D</option><option>9E</option><option>9F</option><option>9G</option><option>9H</option><option>9I</option><option>9J</option><option>Semua 9</option></select>
+<label>Deadline</label><input id="t-deadline" type="date" value="2026-12-20">
+<label>Deskripsi / Instruksi</label><textarea id="t-desk" rows="4" placeholder="Buat flowchart..."></textarea>
+<label>Link Pengumpulan (Opsional)</label><input id="t-link" placeholder="https://drive.google.com/...">
+<div class="flex" style="margin-top:12px"><button class="btn btn-green" style="flex:1" onclick="simpanTugas()">💾 Simpan Tugas</button><button class="btn btn-gray" onclick="tutupModalTugas()">Batal</button></div>
+</div></div></div>
+
+<!-- MODAL KUMPUL TUGAS SISWA -->
+<div id="modal-kumpul" class="hidden"><div class="modal"><div class="modal-box">
+<h3 id="kumpul-title">Kumpulkan Tugas</h3><p id="kumpul-info" style="font-size:13px;color:#64748b"></p>
+<label>Link Hasil (Drive / Github / dll)</label><input id="k-link" placeholder="https://drive.google.com/...">
+<label>Cerita / Penjelasan (min 20 kata)</label><textarea id="k-cerita" rows="4" placeholder="Saya membuat..."></textarea>
+<div class="flex" style="margin-top:12px"><button class="btn btn-green" style="flex:1" onclick="simpanKumpul()">📤 Kumpulkan</button><button class="btn btn-gray" onclick="tutupModalKumpul()">Batal</button></div>
+</div></div></div>
 
 <!-- UJIAN CBT -->
 <div id="page-ujian" class="hidden">
@@ -86,139 +117,161 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:10px;bord
 <div class="cbt"><div class="card">
 <div class="flex" style="justify-content:space-between"><b id="soal-nomor">Soal 1 / 10</b><span id="soal-status" class="badge badge-yellow">Belum Dijawab</span></div>
 <h3 id="soal-teks" style="margin:14px 0;line-height:1.6"></h3><div id="soal-pilihan"></div>
-<div class="flex" style="margin-top:16px"><button class="btn btn-gray" onclick="prevSoal()">← Sebelumnya</button><button class="btn btn-yellow" onclick="raguSoal()">⚑ Ragu-ragu</button><button class="btn btn-blue" style="flex:1" onclick="nextSoal()">Selanjutnya →</button></div>
-<p style="font-size:12px;color:#94a3b8;margin-top:10px">⚠️ Jangan refresh / keluar. Waktu terus berjalan. Soal tidak bisa di-copy.</p></div>
-<div><div class="card"><b>Peta Soal</b><p style="font-size:12px;color:#64748b;margin:6px 0">Biru = Sudah, Kuning = Ragu, Putih = Belum</p><div id="peta" class="peta"></div><button class="btn btn-green" style="width:100%;margin-top:12px" onclick="selesaiUjian(true)">Kumpulkan Jawaban</button></div>
+<div class="flex" style="margin-top:16px"><button class="btn btn-gray" onclick="prevSoal()">← Sebelumnya</button><button class="btn btn-yellow" onclick="raguSoal()">⚑ Ragu-ragu</button><button class="btn btn-blue" style="flex:1" onclick="nextSoal()">Selanjutnya →</button></div></div>
+<div><div class="card"><b>Peta Soal</b><div id="peta" class="peta"></div><button class="btn btn-green" style="width:100%;margin-top:12px" onclick="selesaiUjian(true)">Kumpulkan Jawaban</button></div>
 <div class="card"><b>Peserta</b><p id="peserta-info" style="font-size:13px;margin-top:6px"></p></div></div></div></div>
 
 <script>
-// ===== DATA SISWA PER KELAS - IDENTITAS LENGKAP =====
+// ===== DATA =====
 let allSiswa = JSON.parse(localStorage.getItem('data_siswa')||'null') || [
 {nama:'Andi Pratama',nisn:'0012345678',username:'andi 9a',password:'siswa123',kelas:'9A',jk:'L',status:'Aktif'},
 {nama:'Budi Santoso',nisn:'0012345679',username:'budi 9a',password:'siswa123',kelas:'9A',jk:'L',status:'Aktif'},
 {nama:'Citra Lestari',nisn:'0012345680',username:'citra 9a',password:'siswa123',kelas:'9A',jk:'P',status:'Aktif'},
-{nama:'Gita Maharani',nisn:'0012345684',username:'gita 9b',password:'siswa123',kelas:'9B',jk:'P',status:'Aktif'},
-{nama:'Hadi Wijaya',nisn:'0012345685',username:'hadi 9b',password:'siswa123',kelas:'9B',jk:'L',status:'Aktif'},
-{nama:'Intan Permata',nisn:'0012345686',username:'intan 9c',password:'siswa123',kelas:'9C',jk:'P',status:'Aktif'},
-{nama:'Joko Susilo',nisn:'0012345687',username:'joko 9c',password:'siswa123',kelas:'9C',jk:'L',status:'Aktif'},
-{nama:'Kirana Ayu',nisn:'0012345688',username:'kirana 9d',password:'siswa123',kelas:'9D',jk:'P',status:'Aktif'},
-{nama:'Lukman Hakim',nisn:'0012345689',username:'lukman 9d',password:'siswa123',kelas:'9D',jk:'L',status:'Aktif'},
 {nama:'Dewi Anggraini',nisn:'0012345681',username:'dewi 9e',password:'siswa123',kelas:'9E',jk:'P',status:'Aktif'},
 {nama:'Eko Prasetyo',nisn:'0012345682',username:'eko 9e',password:'siswa123',kelas:'9E',jk:'L',status:'Aktif'},
 {nama:'Fajar Nugroho',nisn:'0012345683',username:'fajar 9e',password:'siswa123',kelas:'9E',jk:'L',status:'Aktif'},
-{nama:'Maya Sari',nisn:'0012345690',username:'maya 9f',password:'siswa123',kelas:'9F',jk:'P',status:'Aktif'},
-{nama:'Nanda Putra',nisn:'0012345691',username:'nanda 9f',password:'siswa123',kelas:'9F',jk:'L',status:'Aktif'},
-{nama:'Oka Pradana',nisn:'0012345692',username:'oka 9g',password:'siswa123',kelas:'9G',jk:'L',status:'Aktif'},
-{nama:'Putri Ayunda',nisn:'0012345693',username:'putri 9g',password:'siswa123',kelas:'9G',jk:'P',status:'Aktif'},
-{nama:'Raka Aditya',nisn:'0012345694',username:'raka 9h',password:'siswa123',kelas:'9H',jk:'L',status:'Aktif'},
-{nama:'Sari Dewi',nisn:'0012345695',username:'sari 9h',password:'siswa123',kelas:'9H',jk:'P',status:'Aktif'},
-{nama:'Tegar Ramadhan',nisn:'0012345696',username:'tegar 9i',password:'siswa123',kelas:'9I',jk:'L',status:'Aktif'},
-{nama:'Umi Kulsum',nisn:'0012345697',username:'umi 9i',password:'siswa123',kelas:'9I',jk:'P',status:'Aktif'},
-{nama:'Vina Oktavia',nisn:'0012345698',username:'vina 9j',password:'siswa123',kelas:'9J',jk:'P',status:'Aktif'},
-{nama:'Wahyu Saputra',nisn:'0012345699',username:'wahyu 9j',password:'siswa123',kelas:'9J',jk:'L',status:'Aktif'},
+{nama:'Gita Maharani',nisn:'0012345684',username:'gita 9b',password:'siswa123',kelas:'9B',jk:'P',status:'Aktif'},
+{nama:'Hadi Wijaya',nisn:'0012345685',username:'hadi 9b',password:'siswa123',kelas:'9B',jk:'L',status:'Aktif'},
 ];
+let tugasList = JSON.parse(localStorage.getItem('tugas_informatika')||'null') || [
+{id:1,judul:'Membuat Flowchart Algoritma Sehari-hari',mapel:'Informatika',kelas:'9A',deadline:'2026-12-20',desk:'Buat flowchart algoritma bangun tidur sampai berangkat sekolah. Gunakan 3 simbol: Start, Proses, Decision. Foto & upload.',link:'',status:'Aktif'},
+{id:2,judul:'Berpikir Komputasional - Dekomposisi',mapel:'Informatika',kelas:'9E',deadline:'2026-12-21',desk:'Pecah masalah "Membuat Jadwal Piket Kelas" menjadi 5 langkah kecil (dekomposisi). Tulis di buku, foto, kumpulkan.',link:'',status:'Aktif'},
+{id:3,judul:'Praktik Scratch - Game Sederhana',mapel:'Informatika',kelas:'Semua 9',deadline:'2026-12-22',desk:'Buat game sederhana di Scratch (kucing tangkap apel). Screenshot hasil + link project Scratch.',link:'',status:'Aktif'},
+{id:4,judul:'Keamanan Digital & Password Kuat',mapel:'Informatika',kelas:'9B',deadline:'2026-12-23',desk:'Buat poster digital tentang password kuat & phishing. Boleh Canva / kertas. Upload foto poster.',link:'',status:'Aktif'},
+{id:5,judul:'Rangkuman Bab 3 IPA',mapel:'IPA',kelas:'9A',deadline:'2026-12-15',desk:'Rangkum Bab 3, tulis di buku, foto, kumpulkan.',link:'',status:'Aktif'},
+{id:6,judul:'Latihan Aljabar',mapel:'Matematika',kelas:'Semua 9',deadline:'2026-12-16',desk:'Kerjakan soal 1-10 halaman 45.',link:'',status:'Aktif'},
+];
+let kumpulList = JSON.parse(localStorage.getItem('kumpul_tugas')||'[]');
+let pengumuman = [{judul:'UTS Informatika Senin Depan',isi:'UTS Informatika Bab 1-2, belajar flowchart & berpikir komputasional. Bawa HP full baterai.'},{judul:'Tugas Flowchart Dikumpul Jumat',isi:'Jangan lupa tugas flowchart 9A dikumpul Jumat 20 Des.'}];
 let exams = JSON.parse(localStorage.getItem('cbt_exams')||'null') || [
-{id:1,judul:'UTS IPA - Fotosintesis',mapel:'IPA',kelas:'9A',durasi:60,kkm:70,acak:true,aktif:true,soal:[
-{t:'Organ yang berfungsi untuk fotosintesis adalah...',o:['Akar','Daun','Batang','Bunga'],k:1,p:'Daun memiliki klorofil untuk fotosintesis.'},
-{t:'Zat hijau daun disebut...',o:['Melanin','Klorofil','Hemoglobin','Karoten'],k:1,p:'Klorofil adalah pigmen hijau daun.'},
-{t:'Hasil fotosintesis adalah...',o:['Oksigen & Glukosa','Karbon dioksida','Nitrogen','Air'],k:0,p:'Fotosintesis menghasilkan glukosa dan oksigen.'}]},
-{id:2,judul:'UH Matematika - Aljabar',mapel:'Matematika',kelas:'9A',durasi:45,kkm:70,acak:true,aktif:true,soal:[
-{t:'Hasil dari 2x + 3x adalah...',o:['5x','6x','5','6'],k:0,p:'2x+3x = 5x'},
-{t:'Jika x=3, nilai 2x+4 adalah...',o:['8','10','12','6'],k:1,p:'2(3)+4 = 10'}]}
+{id:1,judul:'UTS Informatika - Berpikir Komputasional',mapel:'Informatika',kelas:'9A',durasi:60,kkm:70,acak:true,aktif:true,soal:[
+{t:'Langkah pertama berpikir komputasional adalah...',o:['Dekomposisi','Abstraksi','Pola','Algoritma'],k:0,p:'Dekomposisi = memecah masalah besar jadi kecil.'},
+{t:'Simbol belah ketupat di flowchart untuk...',o:['Start','Proses','Keputusan / Decision','Input'],k:2,p:'Belah ketupat = decision / percabangan.'},
+{t:'Contoh abstraksi adalah...',o:['Fokus pada hal penting, abaikan detail tidak penting','Menulis semua detail','Menghafal semua','Menggambar semua'],k:0,p:'Abstraksi = fokus pada yang penting.'}]},
+{id:2,judul:'UH Informatika - Algoritma',mapel:'Informatika',kelas:'Semua 9',durasi:45,kkm:70,acak:true,aktif:true,soal:[
+{t:'Algoritma adalah...',o:['Urutan langkah sistematis untuk selesaikan masalah','Bahasa pemrograman','Perangkat keras','Jaringan'],k:0,p:'Algoritma = langkah-langkah terurut.'},
+{t:'Scratch adalah...',o:['Bahasa pemrograman visual berbasis blok','Microsoft Word','Game online','Browser'],k:0,p:'Scratch memakai blok visual.'}]}
 ];
 let hasil = JSON.parse(localStorage.getItem('cbt_hasil')||'[]');
-let user=null, currentExam=null, jawaban=[], ragu=[], idx=0, timerInt=null, sisa=0, kelasAktif='9A';
-function save(){localStorage.setItem('data_siswa',JSON.stringify(allSiswa));localStorage.setItem('cbt_exams',JSON.stringify(exams));localStorage.setItem('cbt_hasil',JSON.stringify(hasil));}
+let user=null, currentExam=null, jawaban=[], ragu=[], idx=0, timerInt=null, sisa=0, kelasAktif='9A', filterKelas='semua', editTugasId=null, kumpulTugasId=null;
+
+function save(){localStorage.setItem('data_siswa',JSON.stringify(allSiswa));localStorage.setItem('tugas_informatika',JSON.stringify(tugasList));localStorage.setItem('kumpul_tugas',JSON.stringify(kumpulList));localStorage.setItem('cbt_exams',JSON.stringify(exams));localStorage.setItem('cbt_hasil',JSON.stringify(hasil));}
 function login(){let u=document.getElementById('in-user').value.trim();let p=document.getElementById('in-pass').value;let r=document.getElementById('in-role').value;let k=document.getElementById('in-kelas').value;
 if((r=='guru'&&u=='Guru'&&p=='guru123')||(r=='siswa'&&p=='siswa123'&&u)){user={nama:r=='guru'?'Guru':u,role:r,kelas:k};document.getElementById('page-login').classList.add('hidden');document.getElementById('page-dash').classList.remove('hidden');renderDash();}else alert('Username / Password salah!');}
 function logout(){location.reload();}
-function showMenu(m){['kelas','ujian','hasil','siswa'].forEach(x=>document.getElementById('menu-'+x).classList.add('hidden'));document.getElementById('menu-'+m).classList.remove('hidden');if(m=='ujian')renderUjian();if(m=='hasil')renderHasil();if(m=='siswa')renderSemuaSiswa();}
+function showMenu(m){['dashboard','kelas','tugas','ujian','pengumuman','hasil'].forEach(x=>document.getElementById('menu-'+x).classList.add('hidden'));document.getElementById('menu-'+m).classList.remove('hidden');if(m=='tugas')renderTugas();if(m=='ujian')renderUjian();if(m=='hasil')renderHasil();if(m=='pengumuman')renderPengumuman();if(m=='kelas')renderKelas();if(m=='dashboard')renderDashboardPreview();}
 function renderDash(){
 document.getElementById('top-user').innerText=user.nama+' • '+user.role+' • '+(user.role=='siswa'?user.kelas:'Semua Kelas');
-document.getElementById('hello').innerText=user.role=='guru'?'Dashboard Guru CBT 👋':'Halo '+user.nama+', Kelas '+user.kelas+' 👋';
-document.getElementById('sub').innerText=user.role=='guru'?'Kelola kelas, siswa, ujian CBT, dan nilai.':'Lihat kelasmu, kerjakan ujian CBT, lihat nilai & pembahasan.';
+document.getElementById('hello').innerText=user.role=='guru'?'Dashboard Guru Informatika 👋':'Halo '+user.nama+', Kelas '+user.kelas+' 👋';
+document.getElementById('sub').innerText=user.role=='guru'?'Kelola Kelas 9A-9J, Tugas Informatika, Ujian CBT, Pengumuman.':'Belajar Informatika Kelas 9, kerjakan tugas, ujian CBT, lihat nilai.';
 let avg=hasil.length?Math.round(hasil.reduce((a,b)=>a+b.nilai,0)/hasil.length):0;
-document.getElementById('stats').innerHTML=`<div class="stat">Total Siswa<b>${allSiswa.length}</b></div><div class="stat">Total Ujian<b>${exams.length}</b></div><div class="stat">Rata-rata Nilai<b>${avg}</b></div><div class="stat">Kelas<b>9A - 9J</b></div>`;
-// Kelas cards
+let tugasAktif=tugasList.filter(t=>t.mapel=='Informatika').length;
+document.getElementById('stats').innerHTML=`<div class="stat">Total Siswa<b>${allSiswa.length}</b></div><div class="stat">Tugas Informatika<b>${tugasAktif}</b></div><div class="stat">Ujian CBT<b>${exams.length}</b></div><div class="stat">Rata-rata Nilai<b>${avg}</b></div>`;
+renderKelas(); renderTugas(); renderUjian(); renderHasil(); renderPengumuman(); renderDashboardPreview();
+}
+function renderDashboardPreview(){
+let list=tugasList.filter(t=>user.role=='guru'||t.kelas==user.kelas||t.kelas=='Semua 9').slice(0,3);
+let h='<div class="card"><h3>📝 Tugas Terbaru - Informatika</h3>';
+list.forEach(t=>{h+=`<div style="margin-top:10px"><b>${t.judul}</b> <span class="badge badge-purple">${t.mapel}</span> <span class="badge badge-blue">${t.kelas}</span><div style="font-size:13px;color:#64748b">${t.desk} • Deadline: ${t.deadline}</div></div>`});
+h+='<button class="btn btn-purple" style="margin-top:12px" onclick="showMenu(\'tugas\')">Lihat Semua Tugas →</button></div>';
+document.getElementById('dashboard-tugas-preview').innerHTML=h;
+}
+function renderKelas(){
 let warna=['#2563eb','#7c3aed','#db2777','#dc2626','#ea580c','#16a34a','#0891b2','#4f46e5','#9333ea','#0f766e'];
 let kh=''; for(let i=0;i<10;i++){let kl='9'+String.fromCharCode(65+i); let jml=allSiswa.filter(s=>s.kelas==kl).length; kh+=`<div class="kelas-card" style="background:${warna[i]}" onclick="tampilkanSiswaPerKelas('${kl}')"><b style="font-size:20px">${kl}</b><br><small>Wali Kelas ${kl}</small><br><b>${jml} Siswa</b><div style="font-size:12px;margin-top:6px">Klik untuk lihat siswa →</div></div>`;}
 document.getElementById('kelas-list').innerHTML=kh;
-// Tambah siswa - guru only
-if(user.role=='guru'){
-document.getElementById('tambah-siswa-area').innerHTML=`<div class="card"><h3>➕ Buat Akun Siswa Baru</h3><div class="grid2"><div><label>Nama Lengkap</label><input id="s-nama" placeholder="Dewi Anggraini"></div><div><label>NISN</label><input id="s-nisn" placeholder="0012345681"></div><div><label>Username</label><input id="s-user" placeholder="dewi 9e"></div><div><label>Password</label><input id="s-pass" value="siswa123"></div><div><label>Kelas</label><select id="s-kelas"><option>9A</option><option>9B</option><option>9C</option><option>9D</option><option>9E</option><option>9F</option><option>9G</option><option>9H</option><option>9I</option><option>9J</option></select></div><div><label>Jenis Kelamin</label><select id="s-jk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div><button class="btn btn-green" style="margin-top:10px" onclick="tambahSiswa()">+ Buat Akun Siswa</button></div>`;
-}else{document.getElementById('tambah-siswa-area').innerHTML='';}
+if(user.role=='guru'){document.getElementById('tambah-siswa-area').innerHTML=`<div class="card"><h3>➕ Buat Akun Siswa Baru</h3><div class="grid2"><div><label>Nama</label><input id="s-nama" placeholder="Dewi Anggraini"></div><div><label>NISN</label><input id="s-nisn" placeholder="0012345681"></div><div><label>Username</label><input id="s-user" placeholder="dewi 9e"></div><div><label>Password</label><input id="s-pass" value="siswa123"></div><div><label>Kelas</label><select id="s-kelas"><option>9A</option><option>9B</option><option>9C</option><option>9D</option><option>9E</option><option>9F</option><option>9G</option><option>9H</option><option>9I</option><option>9J</option></select></div><div><label>JK</label><select id="s-jk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div><button class="btn btn-green" style="margin-top:10px" onclick="tambahSiswa()">+ Buat Akun Siswa</button></div>`;}else{document.getElementById('tambah-siswa-area').innerHTML='';}
 tampilkanSiswaPerKelas(user.role=='siswa'?user.kelas:'9A');
-renderUjian(); renderHasil(); renderSemuaSiswa();
 }
 function tampilkanSiswaPerKelas(kelasDipilih){
-kelasAktif=kelasDipilih;
-let list=allSiswa.filter(s=>s.kelas===kelasDipilih);
-let el=document.getElementById('siswa-per-kelas');
-let html=`<div class="card"><h3>👥 Siswa Di Kelas ${kelasDipilih} (${list.length} Siswa)</h3><p style="font-size:13px;color:#64748b">Nama & identitas lengkap tiap siswa di kelas ${kelasDipilih}</p>`;
-if(!list.length){html+=`<p style="margin-top:10px">Belum ada siswa di ${kelasDipilih}. Guru bisa tambah di bawah.</p></div>`;el.innerHTML=html;return;}
-list.forEach(s=>{
-let inisial=s.nama.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
-let warna=s.jk==='P'?'#db2777':'#2563eb';
-html+=`<div class="siswa-item"><div class="avatar" style="background:${warna}">${inisial}</div><div style="flex:1"><b>${s.nama}</b><div style="font-size:12px;color:#475569">NISN: ${s.nisn} • ${s.jk==='P'?'Perempuan':'Laki-laki'} • Kelas: ${s.kelas}</div><div style="font-size:12px;color:#64748b">Username: ${s.username} • Password: ${s.password}</div><span class="badge badge-green">${s.status}</span> ${s.jk==='P'?'<span class="badge badge-pink">Perempuan</span>':'<span class="badge badge-blue">Laki-laki</span>'}</div><button class="btn btn-gray" onclick="lihatDetailSiswa('${s.username}')">Detail</button>${user&&user.role=='guru'?`<button class="btn btn-red" onclick="hapusSiswa('${s.username}')">Hapus</button>`:''}</div>`;
-});
+kelasAktif=kelasDipilih; let list=allSiswa.filter(s=>s.kelas===kelasDipilih); let el=document.getElementById('siswa-per-kelas');
+let html=`<div class="card"><h3>👥 Siswa Di Kelas ${kelasDipilih} (${list.length} Siswa)</h3><p style="font-size:13px;color:#64748b">Nama & identitas lengkap</p>`;
+if(!list.length){html+=`<p style="margin-top:10px">Belum ada siswa di ${kelasDipilih}.</p></div>`;el.innerHTML=html;return;}
+list.forEach(s=>{let inisial=s.nama.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase(); let warna=s.jk==='P'?'#db2777':'#2563eb';
+html+=`<div class="siswa-item"><div class="avatar" style="background:${warna}">${inisial}</div><div style="flex:1"><b>${s.nama}</b><div style="font-size:12px;color:#475569">NISN: ${s.nisn} • ${s.jk==='P'?'Perempuan':'Laki-laki'} • Kelas: ${s.kelas}</div><div style="font-size:12px;color:#64748b">Username: ${s.username} • Password: ${s.password}</div><span class="badge badge-green">${s.status}</span></div><button class="btn btn-gray" onclick="lihatDetailSiswa('${s.username}')">Detail</button>${user&&user.role=='guru'?`<button class="btn btn-red" onclick="hapusSiswa('${s.username}')">Hapus</button>`:''}</div>`;});
 html+=`</div>`; el.innerHTML=html;
 }
-function lihatDetailSiswa(username){let s=allSiswa.find(x=>x.username===username); if(!s) return; alert('DETAIL SISWA\n\nNama: '+s.nama+'\nNISN: '+s.nisn+'\nUsername: '+s.username+'\nPassword: '+s.password+'\nKelas: '+s.kelas+'\nJenis Kelamin: '+(s.jk==='P'?'Perempuan':'Laki-laki')+'\nStatus: '+s.status);}
-function hapusSiswa(username){if(confirm('Hapus siswa '+username+'?')){allSiswa=allSiswa.filter(s=>s.username!==username);save();renderDash();}}
-function tambahSiswa(){
-let nama=document.getElementById('s-nama').value.trim(); let nisn=document.getElementById('s-nisn').value.trim(); let username=document.getElementById('s-user').value.trim(); let pass=document.getElementById('s-pass').value; let kelas=document.getElementById('s-kelas').value; let jk=document.getElementById('s-jk').value;
-if(!nama||!username) return alert('Isi nama & username dulu!');
-allSiswa.push({nama,nisn:nisn||'-',username,password:pass||'siswa123',kelas,jk,status:'Aktif'}); save(); renderDash(); tampilkanSiswaPerKelas(kelas); alert('Siswa '+nama+' berhasil ditambah ke '+kelas+'!\nUsername: '+username+'\nPassword: '+(pass||'siswa123'));}
-function renderSemuaSiswa(){
-let html='<div class="card"><h3>👥 Semua Siswa (9A - 9J)</h3><p style="font-size:13px;color:#64748b">Total '+allSiswa.length+' siswa • Cari per kelas di atas</p><table><tr><th>Nama</th><th>NISN</th><th>Kelas</th><th>Username</th><th>JK</th><th>Status</th></tr>';
-allSiswa.forEach(s=>{html+=`<tr><td><b>${s.nama}</b></td><td>${s.nisn}</td><td><span class="badge badge-blue">${s.kelas}</span></td><td>${s.username}</td><td>${s.jk==='P'?'Perempuan':'Laki-laki'}</td><td><span class="badge badge-green">${s.status}</span></td></tr>`});
-html+='</table></div>'; document.getElementById('semua-siswa-area').innerHTML=html;
+function lihatDetailSiswa(u){let s=allSiswa.find(x=>x.username===u); if(!s) return; alert('DETAIL SISWA\n\nNama: '+s.nama+'\nNISN: '+s.nisn+'\nUsername: '+s.username+'\nPassword: '+s.password+'\nKelas: '+s.kelas+'\nJK: '+(s.jk==='P'?'Perempuan':'Laki-laki'));}
+function hapusSiswa(u){if(confirm('Hapus siswa '+u+'?')){allSiswa=allSiswa.filter(s=>s.username!==u);save();renderDash();}}
+function tambahSiswa(){let nama=document.getElementById('s-nama').value.trim();let nisn=document.getElementById('s-nisn').value.trim();let username=document.getElementById('s-user').value.trim();let pass=document.getElementById('s-pass').value;let kelas=document.getElementById('s-kelas').value;let jk=document.getElementById('s-jk').value; if(!nama||!username) return alert('Isi nama & username!'); allSiswa.push({nama,nisn:nisn||'-',username,password:pass||'siswa123',kelas,jk,status:'Aktif'}); save(); renderDash(); tampilkanSiswaPerKelas(kelas); alert('Siswa '+nama+' berhasil ditambah!');}
+
+// ===== TUGAS - TAMBAH EDIT HAPUS =====
+function filterTugas(k){filterKelas=k; renderTugas();}
+function renderTugas(){
+let form=document.getElementById('tugas-guru-form');
+if(user.role=='guru'){
+form.innerHTML=`<div class="flex" style="margin-top:10px"><button class="btn btn-green" onclick="bukaModalTugas(null)">➕ Tambah Tugas Informatika</button><button class="btn btn-teal" onclick="downloadTugas()">⬇ Download Daftar Tugas</button></div>`;
+}else{form.innerHTML=`<p style="font-size:13px;color:#64748b;margin-top:8px">Kamu sebagai siswa bisa lihat & kumpulkan tugas. Klik Kumpulkan untuk upload.</p>`;}
+let mapelFilter=document.getElementById('filter-mapel')?document.getElementById('filter-mapel').value:'semua';
+let list=tugasList.filter(t=>{
+if(filterKelas!='semua' && t.kelas!=filterKelas && t.kelas!='Semua 9') return false;
+if(user.role=='siswa' && t.kelas!=user.kelas && t.kelas!='Semua 9') return false;
+if(mapelFilter!='semua' && t.mapel!=mapelFilter) return false;
+return true;
+});
+let h='';
+if(!list.length) h='<p style="color:#64748b;margin-top:12px">Belum ada tugas untuk filter ini.</p>';
+list.forEach(t=>{
+let sudah=kumpulList.find(k=>k.tugasId==t.id && k.siswa==user.nama);
+let jmlKumpul=kumpulList.filter(k=>k.tugasId==t.id).length;
+h+=`<div class="tugas-item"><div class="flex" style="justify-content:space-between"><div><b style="font-size:16px">${t.judul}</b><div><span class="badge badge-purple">${t.mapel}</span> <span class="badge badge-blue">${t.kelas}</span> <span class="badge ${t.status=='Aktif'?'badge-green':'badge-red'}">${t.status}</span> <span style="font-size:12px;color:#64748b">• ${jmlKumpul} sudah kumpul</span></div></div><div style="font-size:12px;color:#64748b;text-align:right">Deadline: <b>${t.deadline}</b></div></div><p style="font-size:13px;color:#475569;margin-top:8px;line-height:1.6">${t.desk}</p>${t.link?`<a href="${t.link}" target="_blank" style="font-size:12px">🔗 Link Tugas</a>`:''}
+<div class="flex" style="margin-top:10px">`;
+if(user.role=='guru'){
+h+=`<button class="btn btn-yellow" onclick="bukaModalTugas(${t.id})">✏️ Edit</button><button class="btn btn-red" onclick="hapusTugas(${t.id})">🗑️ Hapus</button><button class="btn btn-gray" onclick="lihatKumpul(${t.id})">👀 Lihat Kumpul (${jmlKumpul})</button>`;
+}else{
+if(sudah) h+=`<span class="badge badge-green">✅ Sudah Kumpul - ${sudah.link?'Link terkirim':''}</span> <button class="btn btn-gray" onclick="lihatKumpul(${t.id})">Lihat Kumpulanku</button>`;
+else h+=`<button class="btn btn-green" onclick="bukaModalKumpul(${t.id})">📤 Kumpulkan Tugas</button>`;
 }
+h+=`</div></div>`;
+});
+document.getElementById('tugas-list').innerHTML=h;
+}
+function bukaModalTugas(id){
+editTugasId=id;
+document.getElementById('modal-tugas').classList.remove('hidden');
+if(id==null){document.getElementById('modal-tugas-title').innerText='➕ Tambah Tugas Baru';document.getElementById('t-judul').value='';document.getElementById('t-desk').value='';document.getElementById('t-link').value='';document.getElementById('t-mapel').value='Informatika';document.getElementById('t-kelas').value='9A';}
+else{let t=tugasList.find(x=>x.id==id); document.getElementById('modal-tugas-title').innerText='✏️ Edit Tugas - '+t.judul; document.getElementById('t-judul').value=t.judul; document.getElementById('t-mapel').value=t.mapel; document.getElementById('t-kelas').value=t.kelas; document.getElementById('t-deadline').value=t.deadline; document.getElementById('t-desk').value=t.desk; document.getElementById('t-link').value=t.link||'';}
+}
+function tutupModalTugas(){document.getElementById('modal-tugas').classList.add('hidden');}
+function simpanTugas(){
+let judul=document.getElementById('t-judul').value.trim(); let desk=document.getElementById('t-desk').value.trim(); if(!judul||!desk) return alert('Isi judul & deskripsi!');
+let data={judul,mapel:document.getElementById('t-mapel').value,kelas:document.getElementById('t-kelas').value,deadline:document.getElementById('t-deadline').value,desk,link:document.getElementById('t-link').value.trim(),status:'Aktif'};
+if(editTugasId==null){data.id=Date.now(); tugasList.unshift(data); alert('Tugas berhasil ditambah!');}
+else{let i=tugasList.findIndex(x=>x.id==editTugasId); tugasList[i]={...tugasList[i],...data}; alert('Tugas berhasil di-edit!');}
+save(); tutupModalTugas(); renderTugas(); renderDashboardPreview();
+}
+function hapusTugas(id){let t=tugasList.find(x=>x.id==id); if(confirm('Hapus tugas "'+t.judul+'"?\nSemua pengumpulan siswa untuk tugas ini juga terhapus.')){tugasList=tugasList.filter(x=>x.id!=id); kumpulList=kumpulList.filter(k=>k.tugasId!=id); save(); renderTugas(); alert('Tugas berhasil dihapus!');}}
+function downloadTugas(){let csv='Judul,Mapel,Kelas,Deadline,Deskripsi\n'; tugasList.forEach(t=>{csv+=`"${t.judul}",${t.mapel},${t.kelas},${t.deadline},"${t.desk.replace(/"/g,'')}"\n`}); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='daftar-tugas-informatika.csv'; a.click();}
+function bukaModalKumpul(id){kumpulTugasId=id; let t=tugasList.find(x=>x.id==id); document.getElementById('modal-kumpul').classList.remove('hidden'); document.getElementById('kumpul-title').innerText='Kumpulkan: '+t.judul; document.getElementById('kumpul-info').innerText=t.mapel+' • '+t.kelas+' • Deadline: '+t.deadline;}
+function tutupModalKumpul(){document.getElementById('modal-kumpul').classList.add('hidden');}
+function simpanKumpul(){let link=document.getElementById('k-link').value.trim(); let cerita=document.getElementById('k-cerita').value.trim(); if(!link) return alert('Isi link hasil dulu!'); if(cerita.split(' ').length<5) return alert('Cerita minimal 5 kata!'); let t=tugasList.find(x=>x.id==kumpulTugasId); kumpulList.push({tugasId:kumpulTugasId,judul:t.judul,siswa:user.nama,kelas:user.kelas,link,cerita,tanggal:new Date().toLocaleString('id-ID')}); save(); tutupModalKumpul(); renderTugas(); alert('Tugas berhasil dikumpulkan! Menunggu penilaian Guru.');}
+function lihatKumpul(id){let list=kumpulList.filter(k=>k.tugasId==id); if(!list.length) return alert('Belum ada yang kumpulkan tugas ini.'); let txt='KUMPULAN TUGAS\n\n'; list.forEach((k,i)=>{txt+=(i+1)+'. '+k.siswa+' ('+k.kelas+')\nLink: '+k.link+'\nCerita: '+k.cerita.substring(0,100)+'\nTanggal: '+k.tanggal+'\n\n';}); alert(txt);}
+
+function renderPengumuman(){let h=''; pengumuman.forEach(p=>{h+=`<div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:10px"><b>${p.judul}</b><p style="font-size:13px;color:#475569">${p.isi}</p></div>`}); document.getElementById('pengumuman-list').innerHTML=h;
+if(user.role=='guru'){document.getElementById('pengumuman-form').innerHTML=`<div style="margin-top:12px"><label>Judul Pengumuman</label><input id="p-judul"><label>Isi</label><textarea id="p-isi" rows="3"></textarea><button class="btn btn-yellow" style="margin-top:8px" onclick="tambahPengumuman()">+ Tambah Pengumuman</button></div>`;}else{document.getElementById('pengumuman-form').innerHTML='';}}
+function tambahPengumuman(){let j=document.getElementById('p-judul').value.trim(); let isi=document.getElementById('p-isi').value.trim(); if(!j||!isi) return alert('Isi judul & isi!'); pengumuman.unshift({judul:j,isi}); renderPengumuman(); alert('Pengumuman berhasil!');}
+
 function renderUjian(){
 let g=document.getElementById('guru-area'), s=document.getElementById('siswa-area'); g.innerHTML=''; s.innerHTML='';
-if(user.role=='guru'){
-g.innerHTML=`<div class="card"><h3>➕ Buat Ujian Baru (CBT)</h3><div class="grid2"><div><label>Judul Ujian</label><input id="e-judul" placeholder="UTS IPA - Bab 3"></div><div><label>Mapel</label><select id="e-mapel"><option>IPA</option><option>Matematika</option><option>Bahasa Indonesia</option><option>IPS</option><option>Bahasa Inggris</option><option>PPKn</option></select></div><div><label>Kelas</label><select id="e-kelas"><option>9A</option><option>9B</option><option>9C</option><option>9D</option><option>9E</option><option>9F</option><option>9G</option><option>9H</option><option>9I</option><option>9J</option><option>Semua 9</option></select></div><div><label>Durasi (menit)</label><input id="e-durasi" type="number" value="60"></div><div><label>KKM</label><input id="e-kkm" type="number" value="70"></div><div><label>Acak Soal</label><select id="e-acak"><option value="true">Ya, Acak</option><option value="false">Tidak</option></select></div></div><label style="margin-top:10px;display:block">Soal - Format: Pertanyaan | A | B | C | D | Kunci (0-3) | Pembahasan</label><textarea id="e-soal" rows="6" placeholder="Apa ibukota Indonesia? | Jakarta | Bandung | Medan | Surabaya | 0 | Jakarta adalah ibukota Indonesia."></textarea><button class="btn btn-green" style="margin-top:10px" onclick="buatUjian()">+ Buat Ujian</button> <button class="btn btn-teal" onclick="downloadExcel()">⬇ Download Nilai Excel (CSV)</button></div>`;
-}
+if(user.role=='guru'){g.innerHTML=`<div class="card"><h3>➕ Buat Ujian CBT - Informatika</h3><div class="grid2"><div><label>Judul</label><input id="e-judul" placeholder="UTS Informatika - Bab 1"></div><div><label>Mapel</label><select id="e-mapel"><option>Informatika</option><option>IPA</option><option>Matematika</option></select></div><div><label>Kelas</label><select id="e-kelas"><option>9A</option><option>9B</option><option>9C</option><option>9D</option><option>9E</option><option>9F</option><option>9G</option><option>9H</option><option>9I</option><option>9J</option><option>Semua 9</option></select></div><div><label>Durasi</label><input id="e-durasi" type="number" value="60"></div><div><label>KKM</label><input id="e-kkm" type="number" value="70"></div><div><label>Acak</label><select id="e-acak"><option value="true">Ya</option><option value="false">Tidak</option></select></div></div><label style="margin-top:10px;display:block">Soal: Pertanyaan | A | B | C | D | Kunci | Pembahasan</label><textarea id="e-soal" rows="5" placeholder="Apa itu algoritma? | ... | 0 | ..."></textarea><button class="btn btn-green" style="margin-top:10px" onclick="buatUjian()">+ Buat Ujian</button></div>`;}
 let list=exams.filter(e=>user.role=='guru'||e.kelas==user.kelas||e.kelas=='Semua 9');
-let html='<div class="card"><h3>📝 Daftar Ujian CBT</h3><table><tr><th>Ujian</th><th>Kelas</th><th>Durasi</th><th>Soal</th><th>Status</th><th>Aksi</th></tr>';
+let html='<div class="card"><h3>💻 Daftar Ujian CBT - Informatika</h3><table><tr><th>Ujian</th><th>Kelas</th><th>Durasi</th><th>Soal</th><th>Aksi</th></tr>';
 list.forEach(e=>{let sudah=hasil.find(x=>x.examId==e.id&&x.siswa==user.nama); let btn=user.role=='guru'?`<button class="btn btn-red" onclick="hapusUjian(${e.id})">Hapus</button>`:(sudah?`<button class="btn btn-gray">Selesai - ${sudah.nilai}</button> <button class="btn btn-blue" onclick="lihatPembahasan(${e.id})">Pembahasan</button>`:`<button class="btn btn-blue" onclick="mulaiUjian(${e.id})">Mulai Ujian →</button>`);
-html+=`<tr><td><b>${e.judul}</b><div style="font-size:12px;color:#64748b">${e.mapel} • KKM ${e.kkm}</div></td><td>${e.kelas}</td><td>${e.durasi} mnt</td><td>${e.soal.length} soal</td><td>${e.aktif?'<span class="badge badge-green">Aktif</span>':'<span class="badge badge-red">Nonaktif</span>'}</td><td>${btn}</td></tr>`;});
+html+=`<tr><td><b>${e.judul}</b><div style="font-size:12px;color:#64748b">${e.mapel} • KKM ${e.kkm}</div></td><td>${e.kelas}</td><td>${e.durasi} mnt</td><td>${e.soal.length}</td><td>${btn}</td></tr>`;});
 html+='</table></div>'; if(user.role=='siswa') s.innerHTML=html; else g.innerHTML+=html;
 }
-function renderHasil(){
-let hh=hasil.filter(x=>user.role=='guru'||x.siswa==user.nama); hh.sort((a,b)=>b.nilai-a.nilai);
-let hr='<div class="card"><h3>🏆 Hasil & Ranking</h3><table><tr><th>Rank</th><th>Siswa</th><th>Ujian</th><th>Benar</th><th>Nilai</th><th>Status</th></tr>';
-hh.forEach((x,i)=>{hr+=`<tr><td>#${i+1}</td><td>${x.siswa} • ${x.kelas}</td><td>${x.judul}</td><td>${x.benar}/${x.total}</td><td><b>${x.nilai}</b></td><td>${x.nilai>=x.kkm?'<span class="badge badge-green">LULUS</span>':'<span class="badge badge-red">TIDAK LULUS</span>'}</td></tr>`});
-hr+=hh.length?'</table></div>':'<p style="color:#64748b;font-size:13px">Belum ada hasil.</p></div>'; document.getElementById('hasil-area').innerHTML=hr;
-}
-function buatUjian(){let judul=document.getElementById('e-judul').value.trim();let soalTxt=document.getElementById('e-soal').value.trim(); if(!judul||!soalTxt) return alert('Isi judul & soal dulu!'); let soal=[];
-soalTxt.split('\n').forEach(line=>{let p=line.split('|').map(s=>s.trim()); if(p.length>=6){let kunci=p[5].toUpperCase();let k=['A','B','C','D'].includes(kunci)?['A','B','C','D'].indexOf(kunci):parseInt(kunci); soal.push({t:p[0],o:[p[1],p[2],p[3],p[4]],k:k,p:p[6]||''});}});
-if(!soal.length) return alert('Format salah!'); exams.push({id:Date.now(),judul,mapel:document.getElementById('e-mapel').value,kelas:document.getElementById('e-kelas').value,durasi:parseInt(document.getElementById('e-durasi').value)||60,kkm:parseInt(document.getElementById('e-kkm').value)||70,acak:document.getElementById('e-acak').value=='true',aktif:true,soal}); save(); renderDash(); alert('Ujian berhasil dibuat! '+soal.length+' soal.');}
+function renderHasil(){let hh=hasil.filter(x=>user.role=='guru'||x.siswa==user.nama); hh.sort((a,b)=>b.nilai-a.nilai); let hr='<div class="card"><h3>🏆 Hasil & Ranking CBT</h3><table><tr><th>Rank</th><th>Siswa</th><th>Ujian</th><th>Benar</th><th>Nilai</th><th>Status</th></tr>'; hh.forEach((x,i)=>{hr+=`<tr><td>#${i+1}</td><td>${x.siswa} • ${x.kelas}</td><td>${x.judul}</td><td>${x.benar}/${x.total}</td><td><b>${x.nilai}</b></td><td>${x.nilai>=x.kkm?'<span class="badge badge-green">LULUS</span>':'<span class="badge badge-red">TIDAK LULUS</span>'}</td></tr>`}); hr+=hh.length?'</table></div>':'<p style="color:#64748b">Belum ada hasil.</p></div>'; document.getElementById('hasil-area').innerHTML=hr;}
+function buatUjian(){let judul=document.getElementById('e-judul').value.trim();let soalTxt=document.getElementById('e-soal').value.trim(); if(!judul||!soalTxt) return alert('Isi judul & soal!'); let soal=[]; soalTxt.split('\n').forEach(line=>{let p=line.split('|').map(s=>s.trim()); if(p.length>=6){let kunci=p[5].toUpperCase();let k=['A','B','C','D'].includes(kunci)?['A','B','C','D'].indexOf(kunci):parseInt(kunci); soal.push({t:p[0],o:[p[1],p[2],p[3],p[4]],k:k,p:p[6]||''});}}); if(!soal.length) return alert('Format salah!'); exams.push({id:Date.now(),judul,mapel:document.getElementById('e-mapel').value,kelas:document.getElementById('e-kelas').value,durasi:parseInt(document.getElementById('e-durasi').value)||60,kkm:parseInt(document.getElementById('e-kkm').value)||70,acak:document.getElementById('e-acak').value=='true',aktif:true,soal}); save(); renderDash(); alert('Ujian berhasil dibuat!');}
 function hapusUjian(id){if(confirm('Hapus ujian ini?')){exams=exams.filter(e=>e.id!=id);save();renderDash();}}
-function downloadExcel(){let csv='Rank,Siswa,Kelas,Ujian,Benar,Total,Nilai,Status\n'; let hh=[...hasil].sort((a,b)=>b.nilai-a.nilai); hh.forEach((x,i)=>{csv+=`${i+1},${x.siswa},${x.kelas},${x.judul},${x.benar},${x.total},${x.nilai},${x.nilai>=x.kkm?'LULUS':'TIDAK LULUS'}\n`}); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='nilai-cbt-kelas-digital.csv'; a.click();}
-function mulaiUjian(id){currentExam=exams.find(e=>e.id==id); if(!currentExam) return; if(!confirm('Mulai ujian '+currentExam.judul+'? Durasi '+currentExam.durasi+' menit. Waktu tidak bisa dijeda.')) return;
-let soal=[...currentExam.soal]; if(currentExam.acak) soal.sort(()=>Math.random()-0.5); currentExam._soal=soal; jawaban=new Array(soal.length).fill(-1); ragu=new Array(soal.length).fill(false); idx=0; sisa=currentExam.durasi*60;
-document.getElementById('page-dash').classList.add('hidden'); document.getElementById('page-ujian').classList.remove('hidden');
-document.getElementById('ujian-judul').innerText=currentExam.judul; document.getElementById('ujian-info').innerText=currentExam.mapel+' • Kelas '+currentExam.kelas+' • '+soal.length+' Soal • KKM '+currentExam.kkm;
-document.getElementById('peserta-info').innerHTML='<b>'+user.nama+'</b><br>Kelas '+user.kelas+'<br>'+new Date().toLocaleString('id-ID'); document.oncontextmenu=()=>false;
-clearInterval(timerInt); timerInt=setInterval(()=>{sisa--; let m=Math.floor(sisa/60),d=sisa%60; document.getElementById('ujian-timer').innerText=(m<10?'0'+m:m)+':'+(d<10?'0'+d:d); if(sisa<=300) document.getElementById('ujian-timer').style.background='#fee2e2'; if(sisa<=0){clearInterval(timerInt); alert('Waktu habis!'); selesaiUjian(false);}},1000); renderSoal();}
-function renderSoal(){let s=currentExam._soal[idx]; document.getElementById('soal-nomor').innerText='Soal '+(idx+1)+' / '+currentExam._soal.length; document.getElementById('soal-teks').innerText=s.t;
-document.getElementById('soal-status').innerText=jawaban[idx]==-1?'Belum Dijawab':'Sudah Dijawab'; document.getElementById('soal-status').className='badge '+(jawaban[idx]==-1?'badge-yellow':'badge-green');
-let huruf=['A','B','C','D','E']; let h=''; s.o.forEach((o,i)=>{h+=`<div class="opt ${jawaban[idx]==i?'active':''}" onclick="pilih(${i})"><b>${huruf[i]}</b><span>${o}</span></div>`}); document.getElementById('soal-pilihan').innerHTML=h;
-let p=''; currentExam._soal.forEach((_,i)=>{let cls='kotak'; if(jawaban[i]!=-1) cls+=' done'; if(ragu[i]) cls+=' ragu'; if(i==idx) cls+=' now'; p+=`<div class="${cls}" onclick="loncat(${i})">${i+1}</div>`;}); document.getElementById('peta').innerHTML=p;}
+function mulaiUjian(id){currentExam=exams.find(e=>e.id==id); if(!currentExam) return; if(!confirm('Mulai ujian '+currentExam.judul+'? Durasi '+currentExam.durasi+' menit.')) return; let soal=[...currentExam.soal]; if(currentExam.acak) soal.sort(()=>Math.random()-0.5); currentExam._soal=soal; jawaban=new Array(soal.length).fill(-1); ragu=new Array(soal.length).fill(false); idx=0; sisa=currentExam.durasi*60; document.getElementById('page-dash').classList.add('hidden'); document.getElementById('page-ujian').classList.remove('hidden'); document.getElementById('ujian-judul').innerText=currentExam.judul; document.getElementById('ujian-info').innerText=currentExam.mapel+' • '+soal.length+' Soal • KKM '+currentExam.kkm; document.getElementById('peserta-info').innerHTML='<b>'+user.nama+'</b><br>Kelas '+user.kelas; document.oncontextmenu=()=>false; clearInterval(timerInt); timerInt=setInterval(()=>{sisa--; let m=Math.floor(sisa/60),d=sisa%60; document.getElementById('ujian-timer').innerText=(m<10?'0'+m:m)+':'+(d<10?'0'+d:d); if(sisa<=0){clearInterval(timerInt); selesaiUjian(false);}},1000); renderSoal();}
+function renderSoal(){let s=currentExam._soal[idx]; document.getElementById('soal-nomor').innerText='Soal '+(idx+1)+' / '+currentExam._soal.length; document.getElementById('soal-teks').innerText=s.t; document.getElementById('soal-status').innerText=jawaban[idx]==-1?'Belum Dijawab':'Sudah Dijawab'; document.getElementById('soal-status').className='badge '+(jawaban[idx]==-1?'badge-yellow':'badge-green'); let huruf=['A','B','C','D']; let h=''; s.o.forEach((o,i)=>{h+=`<div class="opt ${jawaban[idx]==i?'active':''}" onclick="pilih(${i})"><b>${huruf[i]}</b><span>${o}</span></div>`}); document.getElementById('soal-pilihan').innerHTML=h; let p=''; currentExam._soal.forEach((_,i)=>{let cls='kotak'; if(jawaban[i]!=-1) cls+=' done'; if(ragu[i]) cls+=' ragu'; if(i==idx) cls+=' now'; p+=`<div class="${cls}" onclick="loncat(${i})">${i+1}</div>`;}); document.getElementById('peta').innerHTML=p;}
 function pilih(i){jawaban[idx]=i; renderSoal();}
 function raguSoal(){ragu[idx]=!ragu[idx]; renderSoal();}
 function loncat(i){idx=i; renderSoal();}
 function nextSoal(){if(idx<currentExam._soal.length-1){idx++;renderSoal();}}
 function prevSoal(){if(idx>0){idx--;renderSoal();}}
-function selesaiUjian(konfirmasi){let belum=jawaban.filter(j=>j==-1).length; if(konfirmasi&&belum>0&&!confirm('Masih ada '+belum+' soal belum dijawab. Tetap kumpulkan?')) return; if(konfirmasi&&!confirm('Yakin kumpulkan? Tidak bisa diubah lagi.')) return;
-clearInterval(timerInt); document.oncontextmenu=null; let benar=0; currentExam._soal.forEach((s,i)=>{if(jawaban[i]==s.k) benar++;}); let nilai=Math.round(benar/currentExam._soal.length*100);
-hasil.push({examId:currentExam.id,judul:currentExam.judul,siswa:user.nama,kelas:user.kelas,benar,total:currentExam._soal.length,nilai,kkm:currentExam.kkm,jawaban:[...jawaban],soal:currentExam._soal}); save();
-document.getElementById('page-ujian').classList.add('hidden'); document.getElementById('page-dash').classList.remove('hidden'); renderDash();
-alert('🎉 Ujian Selesai!\nNilai: '+nilai+'\nBenar: '+benar+' dari '+currentExam._soal.length+'\nStatus: '+(nilai>=currentExam.kkm?'LULUS ✅':'TIDAK LULUS ❌'));}
-function lihatPembahasan(examId){let h=hasil.find(x=>x.examId==examId&&x.siswa==user.nama); if(!h) return alert('Belum ada hasil.'); let huruf=['A','B','C','D']; let html='<div class="card"><h3>📖 Pembahasan - '+h.judul+' (Nilai '+h.nilai+')</h3>';
-(h.soal||[]).forEach((s,i)=>{let j=h.jawaban?h.jawaban[i]:-1; html+=`<div style="margin-top:14px;padding:12px;border:1px solid #e2e8f0;border-radius:12px"><b>Soal ${i+1}. ${s.t}</b>`; s.o.forEach((o,oi)=>{let cls=''; if(oi==s.k) cls='correct'; if(oi==j&&j!=s.k) cls='wrong'; html+=`<div class="opt ${cls}"><b>${huruf[oi]}</b><span>${o} ${oi==s.k?'✅ Benar':''} ${oi==j&&j!=s.k?'❌ Jawaban kamu':''}</span></div>`}); html+=`<p style="font-size:13px;color:#0f766e;margin-top:8px"><b>Pembahasan:</b> ${s.p||'Jawaban benar adalah '+huruf[s.k]+'.'}</p></div>`;}); html+='</div>';
-document.getElementById('pembahasan-area').innerHTML=html; showMenu('hasil'); window.scrollTo(0,document.body.scrollHeight);}
+function selesaiUjian(konfirmasi){let belum=jawaban.filter(j=>j==-1).length; if(konfirmasi&&belum>0&&!confirm('Masih ada '+belum+' soal belum dijawab. Tetap kumpulkan?')) return; if(konfirmasi&&!confirm('Yakin kumpulkan?')) return; clearInterval(timerInt); document.oncontextmenu=null; let benar=0; currentExam._soal.forEach((s,i)=>{if(jawaban[i]==s.k) benar++;}); let nilai=Math.round(benar/currentExam._soal.length*100); hasil.push({examId:currentExam.id,judul:currentExam.judul,siswa:user.nama,kelas:user.kelas,benar,total:currentExam._soal.length,nilai,kkm:currentExam.kkm,jawaban:[...jawaban],soal:currentExam._soal}); save(); document.getElementById('page-ujian').classList.add('hidden'); document.getElementById('page-dash').classList.remove('hidden'); renderDash(); alert('🎉 Selesai! Nilai: '+nilai+' • '+(nilai>=currentExam.kkm?'LULUS ✅':'TIDAK LULUS ❌'));}
+function lihatPembahasan(examId){let h=hasil.find(x=>x.examId==examId&&x.siswa==user.nama); if(!h) return alert('Belum ada hasil.'); let huruf=['A','B','C','D']; let html='<div class="card"><h3>📖 Pembahasan - '+h.judul+' (Nilai '+h.nilai+')</h3>'; (h.soal||[]).forEach((s,i)=>{let j=h.jawaban?h.jawaban[i]:-1; html+=`<div style="margin-top:14px;padding:12px;border:1px solid #e2e8f0;border-radius:12px"><b>Soal ${i+1}. ${s.t}</b>`; s.o.forEach((o,oi)=>{let cls=''; if(oi==s.k) cls='correct'; if(oi==j&&j!=s.k) cls='wrong'; html+=`<div class="opt ${cls}"><b>${huruf[oi]}</b><span>${o} ${oi==s.k?'✅ Benar':''} ${oi==j&&j!=s.k?'❌ Jawaban kamu':''}</span></div>`}); html+=`<p style="font-size:13px;color:#0f766e;margin-top:8px"><b>Pembahasan:</b> ${s.p||''}</p></div>`;}); html+='</div>'; document.getElementById('pembahasan-area').innerHTML=html; showMenu('hasil');}
 </script>
 </body>
 </html>
