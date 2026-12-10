@@ -2,303 +2,420 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FIX Login - Informatika Kelas 9</title>
+<title>FIX FINAL - Informatika Kelas 9</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#eef2f7;color:#1e293b;display:flex;min-height:100vh}
-.hidden{display:none!important}
+body{background:#eef2f7;color:#1e293b}
 /* LOGIN */
-.login-wrap{position:fixed;inset:0;background:linear-gradient(160deg,#0f2a6b,#2563eb 45%,#06b6d4);display:grid;place-items:center;z-index:100;padding:16px;overflow:auto}
-.login-box{background:#fff;width:100%;max-width:440px;border-radius:24px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}
-.app-icon{width:92px;height:92px;margin:0 auto 10px;border-radius:24px;background:linear-gradient(180deg,#22c55e,#14b8a6 35%,#2563eb 80%,#1d4ed8);display:grid;place-items:center}
-.app-icon svg{width:62px;height:62px}
-.login-box h1{font-size:23px}.login-box p.sub{color:#64748b;font-size:13px;margin:6px 0 16px}
-/* TAB - FIX: tombol pasti bisa diklik */
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1f5f9;border-radius:12px;padding:4px;margin-bottom:16px}
-.tabs button{border:0;padding:11px;border-radius:9px;font-weight:800;cursor:pointer;background:transparent;color:#64748b;font-size:14px;pointer-events:auto}
-.tabs button.active{background:#fff;color:#0f2a6b;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-/* ROLE - FIX: type button + z-index + pointer-events */
-.role{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;position:relative;z-index:5}
-.role button{border:2px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:13px 8px;cursor:pointer;pointer-events:auto;position:relative;z-index:5}
-.role button .ico{font-size:28px;display:block;pointer-events:none}.role button b{font-size:15px;pointer-events:none}.role button small{font-size:11px;opacity:.7;pointer-events:none}
-.role button.guru.active{background:linear-gradient(135deg,#2563eb,#7c3aed)!important;color:#fff!important;border-color:#2563eb;box-shadow:0 8px 18px rgba(37,99,235,.4);transform:scale(1.02)}
-.role button.siswa.active{background:linear-gradient(135deg,#16a34a,#06b6d4)!important;color:#fff!important;border-color:#16a34a;box-shadow:0 8px 18px rgba(22,163,74,.4);transform:scale(1.02)}
+#loginPage{min-height:100vh;background:linear-gradient(160deg,#0f2a6b,#2563eb,#06b6d4);display:flex;justify-content:center;align-items:center;padding:16px}
+.login-box{background:#fff;width:100%;max-width:420px;border-radius:24px;padding:26px;text-align:center}
+.icon{width:88px;height:88px;margin:0 auto 10px;border-radius:22px;background:linear-gradient(180deg,#22c55e,#2563eb);display:flex;align-items:center;justify-content:center;font-size:44px}
+.login-box h1{font-size:23px}.login-box p{color:#64748b;font-size:13px;margin:6px 0 16px}
+.tabs{display:flex;background:#f1f5f9;border-radius:10px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:0;border-radius:8px;font-weight:800;cursor:pointer;background:transparent;color:#64748b}
+.tabs button.active{background:#fff;color:#0f2a6b;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.role{display:flex;gap:10px;margin-bottom:14px}
+.role button{flex:1;padding:13px;border:2px solid #e2e8f0;background:#f8fafc;border-radius:14px;cursor:pointer;font-weight:700}
+#roleGuruBtn.active{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-color:#2563eb}
+#roleSiswaBtn.active{background:linear-gradient(135deg,#16a34a,#06b6d4);color:#fff;border-color:#16a34a}
 .field{text-align:left;margin-bottom:11px}.field label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
-.input-wrap{position:relative}.input-wrap span{position:absolute;left:12px;top:50%;transform:translateY(-50%)}
-.field input,.field select{width:100%;padding:12px 12px 12px 38px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:14px;outline:none;background:#fff}
-.field select{padding-left:12px}.field input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-.show-pass{position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:12px;color:#64748b;background:none;border:0}
-.btn-login{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;font-size:15px;color:#fff;cursor:pointer;margin-top:4px}
-.btn-login.guru-bg{background:linear-gradient(135deg,#2563eb,#7c3aed)}.btn-login.siswa-bg{background:linear-gradient(135deg,#16a34a,#06b6d4)}
-.err{background:#fee2e2;color:#dc2626;font-size:13px;font-weight:600;padding:9px;border-radius:10px;margin-bottom:10px;display:none}
-.ok{background:#dcfce7;color:#166534;font-size:13px;font-weight:600;padding:9px;border-radius:10px;margin-bottom:10px;display:none}
-.info-akun{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:10px;font-size:12px;text-align:left;line-height:1.7;margin-top:14px}
-/* SIDEBAR */
-.sidebar{width:260px;background:#0f2a6b;color:#fff;padding:22px 16px;position:fixed;left:0;top:0;bottom:0;display:flex;flex-direction:column;z-index:10}
+.field input,.field select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:14px;outline:none}
+.btn-login{width:100%;padding:13px;border:0;border-radius:12px;color:#fff;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.btn-login.siswa-bg{background:linear-gradient(135deg,#16a34a,#06b6d4)}
+.msg{font-size:13px;font-weight:600;padding:9px;border-radius:10px;display:none;margin-bottom:10px}
+#errMsg{background:#fee2e2;color:#c00}#okMsg{background:#dcfce7;color:#166534}
+.info{margin-top:14px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:10px;font-size:12px;text-align:left}
+/* APP */
+#appPage{display:none;min-height:100vh}
+#appPage.show{display:flex}
+.sidebar{width:250px;background:#0f2a6b;color:#fff;padding:20px 14px;flex-shrink:0}
 .sidebar.siswa-theme{background:linear-gradient(180deg,#065f46,#059669)}
-.brand{font-size:20px;font-weight:800;line-height:1.2}.brand small{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:4px}
-.profile{background:rgba(255,255,255,.15);border-radius:12px;padding:12px;margin:16px 0;display:flex;gap:10px;align-items:center}
-.avatar{width:42px;height:42px;background:#facc15;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#111}
-.profile b{font-size:14px}.profile span{font-size:11px;opacity:.85}
-.menu-label{font-size:11px;letter-spacing:1px;opacity:.6;margin:14px 8px 8px;text-transform:uppercase}
-.menu{list-style:none;display:flex;flex-direction:column;gap:6px}
-.menu a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;color:#e2e8f0;text-decoration:none;font-size:14px;font-weight:600;cursor:pointer}
+.sidebar h2{font-size:19px}.sidebar small{opacity:.85;font-size:12px}
+.profile{background:rgba(255,255,255,.15);border-radius:12px;padding:12px;margin:14px 0;font-size:13px}
+.menu{list-style:none;margin-top:10px}
+.menu a{display:block;padding:12px;border-radius:10px;color:#e2e8f0;text-decoration:none;font-weight:600;margin-bottom:6px}
 .menu a:hover{background:rgba(255,255,255,.15)}.menu a.active{background:#fff;color:#0f2a6b}
 .sidebar.siswa-theme .menu a.active{color:#065f46}
-.menu a .badge{margin-left:auto;background:#facc15;color:#111;font-size:11px;padding:2px 8px;border-radius:20px}
-.logout{margin-top:auto}.logout a{background:#ef4444;color:#fff;justify-content:center}
-.main{margin-left:260px;flex:1;padding:22px;max-width:1250px;width:100%}
-.topbar{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.topbar h1{font-size:22px}.topbar p{font-size:13px;color:#64748b}
-.btn{border:0;cursor:pointer;padding:9px 14px;border-radius:8px;font-weight:700;font-size:13px}
-.btn-blue{background:#2563eb;color:#fff}.btn-green{background:#16a34a;color:#fff}.btn-yellow{background:#facc15}.btn-gray{background:#e2e8f0}.btn-red{background:#ef4444;color:#fff}
-.btn-small{padding:6px 10px;font-size:12px}.btn-del{background:#fee2e2;color:#dc2626}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.05);text-align:center}
-.card span{font-size:13px;color:#64748b}.card b{font-size:28px;display:block;margin-top:4px}
-.content{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:18px}
-.content h2{font-size:18px;margin-bottom:4px}.content>p{font-size:13px;color:#64748b;margin-bottom:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.filter select,.filter input,.form input,.form select,.form textarea{padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px}.filter input{flex:1;min-width:160px}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form .full{grid-column:1/-1}
-table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;background:#f1f5f9;padding:11px}td{padding:10px 11px;border-bottom:1px solid #f1f5f9}
-.aksi{display:flex;gap:6px;flex-wrap:wrap}.toast{position:fixed;right:18px;bottom:18px;background:#16a34a;color:#fff;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:700;display:none;z-index:200}
-.section{display:none}.section.active{display:block}.toggle{display:none;background:#0f2a6b;color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:700;margin-bottom:12px}
-.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}.tag-pub{background:#dcfce7;color:#166534}.tag-draft{background:#fef9c3;color:#854d0e}.tag-kelas{background:#dbeafe;color:#1e40af}
-.item-card{border:1px solid #e2e8f0;border-radius:14px;padding:16px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:300;padding:16px}.modal.open{display:grid}.modal-box{background:#fff;width:100%;max-width:560px;border-radius:16px;padding:20px;max-height:90vh;overflow:auto}
-.soal-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:10px}.soal-box label{display:block;font-size:13px;margin:6px 0}
-@media(max-width:860px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:none}.main{margin-left:0}.toggle{display:block}.stats,.grid2,.form{grid-template-columns:1fr}}
+.main{flex:1;padding:20px;max-width:1050px}
+.topbar{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.topbar h1{font-size:20px}.topbar p{font-size:13px;color:#64748b}
+.btn{border:0;padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;color:#fff}
+.btn-blue{background:#2563eb}.btn-green{background:#16a34a}.btn-yellow{background:#eab308;color:#111}.btn-red{background:#ef4444}.btn-gray{background:#e2e8f0;color:#111}
+.btn-small{padding:6px 10px;font-size:12px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:16px}
+.card h2{font-size:17px;margin-bottom:6px}.card p{font-size:13px;color:#64748b}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border-radius:14px;padding:16px;text-align:center}.stat b{font-size:26px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;background:#f1f5f9;padding:10px}td{padding:10px;border-bottom:1px solid #eee}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px}
+.toast{position:fixed;right:18px;bottom:18px;background:#16a34a;color:#fff;padding:12px 16px;border-radius:10px;font-weight:700;display:none;z-index:99}
+.page{display:none}.page.show{display:block}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}.tag-pub{background:#dcfce7;color:#166534}.tag-kelas{background:#dbeafe;color:#1e40af}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:100;padding:16px}.modal.open{display:grid}.modal-box{background:#fff;width:100%;max-width:520px;border-radius:16px;padding:20px}
+@media(max-width:800px){#appPage.show{flex-direction:column}.sidebar{width:100%}.stats,.grid2,.form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<!-- LOGIN - SUDAH DIPERBAIKI -->
-<div class="login-wrap" id="loginWrap">
+<!-- LOGIN - ID UNIK: loginPage -->
+<div id="loginPage">
   <div class="login-box">
-    <div class="app-icon"><svg viewBox="0 0 100 100" fill="white"><path d="M50 12 L95 28 L50 44 L5 28 Z"/><path d="M20 36 L20 58 C20 66 70 66 80 58 L80 36 L50 48 Z"/><rect x="82" y="28" width="4" height="20" rx="2"/><circle cx="84" cy="52" r="4"/><path d="M84 56 L78 72 L90 72 Z"/><path d="M12 68 C25 62 38 62 48 70 C58 62 71 62 88 68 L88 92 C71 86 58 86 48 94 C38 86 25 86 12 92 Z"/><path d="M50 70 L50 94" stroke="#2563eb" stroke-width="3" fill="none"/></svg></div>
+    <div class="icon">🎓</div>
     <h1>Informatika Kelas 9</h1>
-    <p class="sub">Akun Real • Tersimpan Permanen<br>Silakan Login atau Buat Akun Baru</p>
-
+    <p>Akun Real • Tersimpan Permanen</p>
     <div class="tabs">
-      <button type="button" id="tabLogin">🔑 Login</button>
-      <button type="button" id="tabDaftar">📝 Daftar Akun Baru</button>
+      <button type="button" id="tabLoginBtn" class="active">🔑 Login</button>
+      <button type="button" id="tabDaftarBtn">📝 Daftar Akun Baru</button>
     </div>
-    <div id="errBox" class="err"></div><div id="okBox" class="ok"></div>
-
-    <!-- ROLE - FIX -->
+    <div id="errMsg" class="msg"></div><div id="okMsg" class="msg"></div>
     <div class="role">
-      <button type="button" id="btnGuru" class="guru active"><span class="ico">👩‍🏫</span><b>Guru</b><br><small>Biru • Kelola Semua</small></button>
-      <button type="button" id="btnSiswa" class="siswa"><span class="ico">🧑‍🎓</span><b>Siswa</b><br><small>Hijau • Belajar</small></button>
+      <button type="button" id="roleGuruBtn" class="active">👩‍🏫<br>Guru<br><small>Biru</small></button>
+      <button type="button" id="roleSiswaBtn">🧑‍🎓<br>Siswa<br><small>Hijau</small></button>
     </div>
-    <p id="roleInfo" style="font-size:12px;color:#2563eb;font-weight:700;margin:-6px 0 12px">✅ Role terpilih: GURU (Biru/Ungu)</p>
-
-    <div class="field" id="fieldNama" style="display:none"><label>📛 Nama Lengkap</label><div class="input-wrap"><span>📛</span><input id="namaLengkap" placeholder="Contoh: Ibu Sari / Ahmad Fauzi"></div></div>
-    <div class="field"><label>👤 Username</label><div class="input-wrap"><span>👤</span><input id="username" placeholder="Buat username, contoh: bu_sari"></div></div>
-    <div class="field"><label>🔒 Password</label><div class="input-wrap"><span>🔒</span><input type="password" id="password" placeholder="Minimal 4 karakter"><button type="button" class="show-pass" id="btnShowPass">👁️ Lihat</button></div></div>
-    <div class="field" id="fieldKelas" style="display:none"><label>🏫 Kelas Kamu (Siswa)</label><select id="loginKelas"><option>9A</option><option>9B</option><option>9C</option><option>9D</option><option>9E</option><option>9F</option><option>9G</option><option>9H</option><option>9I</option><option>9J</option></select></div>
-
-    <button type="button" class="btn-login guru-bg" id="btnLogin">Masuk sebagai Guru →</button>
-    <p style="font-size:12px;color:#94a3b8;margin-top:10px" id="hintBawah">Belum punya akun? Klik tab <b>Daftar Akun Baru</b> di atas.</p>
-    <div class="info-akun"><b>📦 Akun Tersimpan: <span id="jumlahAkun">0</span> akun</b><br><span id="listAkunInfo">Belum ada akun.</span></div>
+    <p id="roleInfo" style="font-size:12px;color:#2563eb;font-weight:700;margin:-6px 0 12px">✅ Role: GURU</p>
+    <div class="field" id="fieldNamaBox" style="display:none"><label>📛 Nama Lengkap</label><input id="inputNama" placeholder="Contoh: Ibu Sari"></div>
+    <div class="field"><label>👤 Username</label><input id="inputUsername" placeholder="Contoh: bu_sari"></div>
+    <div class="field"><label>🔒 Password</label><input type="password" id="inputPassword" placeholder="Min 4 karakter"></div>
+    <div class="field" id="fieldKelasBox" style="display:none"><label>🏫 Kelas</label><select id="inputKelas"><option>9A</option><option>9B</option><option>9C</option><option>9D</option><option>9E</option><option>9F</option><option>9G</option><option>9H</option><option>9I</option><option>9J</option></select></div>
+    <button type="button" id="btnMasuk" class="btn-login">Masuk sebagai Guru →</button>
+    <div class="info"><b>📦 Akun Tersimpan: <span id="jmlAkun">0</span></b><br><span id="listAkunInfo">Belum ada akun. Klik Daftar dulu.</span><br><br><b>Cara tes cepat:</b><br>1. Klik <b>Daftar Akun Baru</b> → isi Nama, Username, Password → Buat Akun<br>2. Klik <b>Login</b> → isi Username + Password yang tadi dibuat → Masuk</div>
   </div>
 </div>
 
-<!-- SIDEBAR -->
-<aside class="sidebar" id="sidebar">
-  <div class="brand">Dashboard<br>Informatika 👋<small id="brandSub">Guru • Semua Kelas</small></div>
-  <div class="profile"><div class="avatar" id="avatarUser">👩‍🏫</div><div><b id="namaUser">Guru</b><br><span id="roleUser">Guru • Online</span><br><span id="userAkun" style="opacity:.7;font-size:11px"></span></div></div>
-  <div class="menu-label">Menu Utama</div>
-  <ul class="menu">
-    <li><a class="nav-link active" data-target="dashboard">🏠 Dashboard</a></li>
-    <li><a class="nav-link" data-target="kelas">🏫 Kelas</a></li>
-    <li><a class="nav-link" data-target="materi">📚 Materi <span class="badge" id="badgeMateri">2</span></a></li>
-    <li><a class="nav-link" data-target="tugas">📝 Tugas <span class="badge" id="badgeTugas">4</span></a></li>
-    <li><a class="nav-link" data-target="cbt">💻 Ujian CBT <span class="badge" id="badgeCBT">2</span></a></li>
-    <li><a class="nav-link" data-target="pengumuman">📢 Pengumuman <span class="badge" id="badgePeng">2</span></a></li>
-    <li><a class="nav-link" data-target="nilai">🏆 Hasil & Nilai</a></li>
-  </ul>
-  <div class="logout"><ul class="menu"><li><a id="btnLogout">🚪 Keluar</a></li></ul></div>
-</aside>
+<!-- APP - ID UNIK: appPage, section ID UNIK: sec-xxx -->
+<div id="appPage">
+  <aside class="sidebar" id="sidebarEl">
+    <h2>Dashboard<br>Informatika 👋</h2><small id="brandSub">Guru • Semua Kelas</small>
+    <div class="profile"><span id="avatarEl">👩‍🏫</span> <b id="namaUserEl">Guru</b><br><span id="roleUserEl">Guru • Online</span><br><span id="akunUserEl" style="opacity:.7;font-size:11px"></span></div>
+    <ul class="menu">
+      <li><a href="#sec-dashboard" class="nav-link active" data-page="sec-dashboard">🏠 Dashboard</a></li>
+      <li><a href="#sec-kelas" class="nav-link" data-page="sec-kelas">🏫 Kelas</a></li>
+      <li><a href="#sec-materi" class="nav-link" data-page="sec-materi">📚 Materi</a></li>
+      <li><a href="#sec-tugas" class="nav-link" data-page="sec-tugas">📝 Tugas</a></li>
+      <li><a href="#sec-cbt" class="nav-link" data-page="sec-cbt">💻 Ujian CBT</a></li>
+      <li><a href="#sec-pengumuman" class="nav-link" data-page="sec-pengumuman">📢 Pengumuman</a></li>
+      <li><a href="#sec-nilai" class="nav-link" data-page="sec-nilai">🏆 Hasil & Nilai</a></li>
+      <li><a href="#" id="btnKeluar" style="background:#ef4444;text-align:center;margin-top:16px">🚪 Keluar</a></li>
+    </ul>
+  </aside>
 
-<main class="main">
-  <button class="toggle" id="btnToggle">☰ Menu</button>
-  <section id="dashboard" class="section active"><div class="topbar"><div><h1 id="judulDashboard">Dashboard 👋</h1><p id="subDashboard">Ringkasan semua menu</p></div><button class="btn btn-blue" id="btnDashMateri">+ Upload Materi</button></div><div class="stats"><div class="card"><span>Total Siswa</span><b id="totalSiswa">6</b></div><div class="card"><span>Materi Publish</span><b id="totalMateriStat">2</b></div><div class="card"><span>Tugas Aktif</span><b id="statTugas">4</b></div><div class="card"><span>Rata-rata Nilai</span><b id="statRata">84</b></div></div><div class="grid2"><div class="content"><h2>📊 Tugas per Kelas</h2><canvas id="chartTugas" height="200"></canvas></div><div class="content"><h2>📈 Nilai CBT</h2><canvas id="chartNilai" height="200"></canvas></div></div></section>
-  <section id="kelas" class="section"><div class="topbar"><div><h1>🏫 Kelas</h1><p id="subKelas">Data siswa</p></div><div style="display:flex;gap:8px"><button class="btn btn-green" id="btnBuatAkunSiswa">+ Buat Akun Siswa</button><button class="btn btn-blue" id="btnTambahSiswa">+ Tambah Siswa</button></div></div><div class="content"><div class="filter"><select id="filterKelas"><option value="">Semua Kelas</option><option>9A</option><option>9B</option><option>9C</option><option>9D</option></select><input id="cariSiswa" placeholder="Cari nama..."></div><div style="overflow-x:auto"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>JK</th><th>HP</th><th>Aksi</th></tr></thead><tbody id="tbodySiswa"></tbody></table></div><div style="margin-top:14px"><h2 style="font-size:15px">👥 Daftar Akun Terdaftar</h2><div id="listAkunGuru"></div></div></div></section>
-  <section id="materi" class="section"><div class="topbar"><div><h1>📚 Materi</h1></div></div><div class="content"><div class="form"><input id="mJudul" placeholder="Judul Materi *"><select id="mKelas"><option value="Semua Kelas">Semua Kelas</option><option>9A</option><option>9B</option><option>9C</option><option>9D</option></select><input type="file" id="mFile"><textarea id="mDesk" class="full" rows="2" placeholder="Deskripsi..."></textarea><div class="full" style="display:flex;gap:8px"><button class="btn btn-green" id="btnMateriPublish">🚀 Publish</button><button class="btn btn-yellow" id="btnMateriDraft">📝 Draft</button></div></div></div><div class="content"><div id="listMateri" class="grid2"></div></div></section>
-  <section id="tugas" class="section"><div class="topbar"><div><h1>📝 Tugas</h1></div><button class="btn btn-blue" id="btnBukaTugas">+ Buat Tugas</button></div><div class="content" id="formTugasBox" style="display:none"><div class="form"><input id="tJudul" placeholder="Judul Tugas *"><select id="tKelas"><option value="Semua Kelas">Semua Kelas</option><option>9A</option><option>9B</option><option>9C</option><option>9D</option></select><input type="date" id="tDeadline"><textarea id="tDesk" class="full" rows="2" placeholder="Deskripsi..."></textarea><div class="full" style="display:flex;gap:8px"><button class="btn btn-green" id="btnSimpanTugas">💾 Simpan</button><button class="btn btn-gray" id="btnBatalTugas">Batal</button></div></div></div><div class="content"><div id="listTugas" class="grid2"></div></div></section>
-  <section id="cbt" class="section"><div class="topbar"><div><h1>💻 Ujian CBT</h1></div><button class="btn btn-green" id="btnBukaCBT">+ Buat Ujian</button></div><div class="content" id="formCBTBox" style="display:none"><div class="form"><input id="cJudul" placeholder="Judul Ujian *"><select id="cKelas"><option value="Semua Kelas">Semua Kelas</option><option>9A</option><option>9B</option><option>9C</option><option>9D</option></select><input type="number" id="cDurasi" value="30"><div class="full" style="display:flex;gap:8px"><button class="btn btn-green" id="btnSimpanCBT">💾 Simpan</button><button class="btn btn-gray" id="btnBatalCBT">Batal</button></div></div></div><div class="content"><div id="listCBT" class="grid2"></div></div></section>
-  <section id="pengumuman" class="section"><div class="topbar"><div><h1>📢 Pengumuman</h1></div><button class="btn btn-yellow" id="btnBukaPeng">+ Buat Pengumuman</button></div><div class="content" id="formPengBox" style="display:none"><div class="form"><input id="pJudul" placeholder="Judul *"><select id="pKelas"><option value="Semua Kelas">Semua Kelas</option><option>9A</option><option>9B</option><option>9C</option><option>9D</option></select><textarea id="pIsi" class="full" rows="3" placeholder="Isi..."></textarea><div class="full" style="display:flex;gap:8px"><button class="btn btn-green" id="btnSimpanPeng">📢 Publish</button><button class="btn btn-gray" id="btnBatalPeng">Batal</button></div></div></div><div class="content"><div id="listPeng"></div></div></section>
-  <section id="nilai" class="section"><div class="topbar"><div><h1>🏆 Hasil & Nilai</h1></div><button class="btn btn-blue" id="btnBukaNilai">+ Input Nilai</button></div><div class="content" id="formNilaiBox" style="display:none"><div class="form"><select id="nSiswa"></select><select id="nMapel"><option>Tugas - Flowchart</option><option>CBT - Berpikir Komputasional</option><option>Ujian Harian</option></select><input type="number" id="nNilai" placeholder="Nilai 0-100"><div class="full" style="display:flex;gap:8px"><button class="btn btn-green" id="btnSimpanNilai">💾 Simpan</button><button class="btn btn-gray" id="btnBatalNilai">Batal</button></div></div></div><div class="content"><div style="overflow-x:auto"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Penilaian</th><th>Nilai</th><th>Predikat</th><th>Aksi</th></tr></thead><tbody id="tbodyNilai"></tbody></table></div></div></section>
-</main>
+  <main class="main">
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="page show">
+      <div class="topbar"><div><h1 id="judulDash">Dashboard Guru 👋</h1><p id="subDash">Ringkasan semua menu</p></div><button class="btn btn-blue" id="btnDashMateri">+ Upload Materi</button></div>
+      <div class="stats"><div class="stat"><span>Total Siswa</span><b id="statSiswa">6</b></div><div class="stat"><span>Materi</span><b id="statMateri">2</b></div><div class="stat"><span>Tugas</span><b id="statTugas">4</b></div><div class="stat"><span>Rata-rata</span><b id="statRata">84</b></div></div>
+      <div class="grid2"><div class="card"><h2>📊 Tugas per Kelas</h2><canvas id="chartTugas" height="180"></canvas></div><div class="card"><h2>📈 Nilai CBT</h2><canvas id="chartNilai" height="180"></canvas></div></div>
+      <div class="card"><h2>🎯 Progres</h2><p>📚 Materi 75% • 📝 Tugas 78% • 💻 CBT 64% • 🏆 Nilai 82%</p></div>
+    </section>
 
-<div class="modal" id="modalCBT"><div class="modal-box"><h2 id="modalJudulCBT">Kerjakan CBT</h2><div id="modalSoalCBT" style="margin:14px 0"></div><div style="display:flex;gap:8px"><button class="btn btn-green" id="btnSelesaiCBT">✅ Selesai</button><button class="btn btn-gray" id="btnBatalCBTModal">Batal</button></div></div></div>
-<div class="toast" id="toast">✅ Berhasil!</div>
+    <!-- KELAS -->
+    <section id="sec-kelas" class="page">
+      <div class="topbar"><div><h1>🏫 Kelas</h1><p id="subKelas">Data siswa</p></div><div><button class="btn btn-green" id="btnBuatAkunSiswa">+ Buat Akun Siswa</button> <button class="btn btn-blue" id="btnTambahSiswa">+ Tambah Siswa</button></div></div>
+      <div class="card"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Aksi</th></tr></thead><tbody id="tbodySiswa"></tbody></table><div style="margin-top:14px"><h2 style="font-size:15px">👥 Akun Terdaftar</h2><div id="listAkunGuru"></div></div></div>
+    </section>
+
+    <!-- MATERI -->
+    <section id="sec-materi" class="page">
+      <div class="topbar"><div><h1>📚 Materi</h1><p>Upload, pilih kelas, Publish</p></div></div>
+      <div class="card"><h2>➕ Tambah Materi</h2><div class="form"><input id="mJudul" placeholder="Judul Materi *"><select id="mKelas"><option value="Semua Kelas">Semua Kelas</option><option>9A</option><option>9B</option><option>9C</option></select><input type="file" id="mFile"><textarea id="mDesk" class="full" rows="2" placeholder="Deskripsi..."></textarea><div class="full"><button class="btn btn-green" id="btnMateriPublish">🚀 Publish</button> <button class="btn btn-yellow" id="btnMateriDraft">📝 Draft</button></div></div></div>
+      <div class="card"><div id="listMateri" class="grid2"></div></div>
+    </section>
+
+    <!-- TUGAS -->
+    <section id="sec-tugas" class="page">
+      <div class="topbar"><div><h1>📝 Tugas</h1></div><button class="btn btn-blue" id="btnBukaTugas">+ Buat Tugas</button></div>
+      <div class="card" id="formTugasBox" style="display:none"><div class="form"><input id="tJudul" placeholder="Judul Tugas *"><select id="tKelas"><option value="Semua Kelas">Semua Kelas</option><option>9A</option><option>9B</option><option>9C</option></select><input type="date" id="tDeadline"><textarea id="tDesk" class="full" rows="2"></textarea><div class="full"><button class="btn btn-green" id="btnSimpanTugas">💾 Simpan</button> <button class="btn btn-gray" id="btnBatalTugas">Batal</button></div></div></div>
+      <div class="card"><div id="listTugas" class="grid2"></div></div>
+    </section>
+
+    <!-- CBT -->
+    <section id="sec-cbt" class="page">
+      <div class="topbar"><div><h1>💻 Ujian CBT</h1></div><button class="btn btn-green" id="btnBukaCBT">+ Buat Ujian</button></div>
+      <div class="card" id="formCBTBox" style="display:none"><div class="form"><input id="cJudul" placeholder="Judul Ujian *"><select id="cKelas"><option value="Semua Kelas">Semua Kelas</option><option>9A</option><option>9B</option><option>9C</option></select><input type="number" id="cDurasi" value="30"><div class="full"><button class="btn btn-green" id="btnSimpanCBT">💾 Simpan</button> <button class="btn btn-gray" id="btnBatalCBT">Batal</button></div></div></div>
+      <div class="card"><div id="listCBT" class="grid2"></div></div>
+    </section>
+
+    <!-- PENGUMUMAN -->
+    <section id="sec-pengumuman" class="page">
+      <div class="topbar"><div><h1>📢 Pengumuman</h1></div><button class="btn btn-yellow" id="btnBukaPeng">+ Buat Pengumuman</button></div>
+      <div class="card" id="formPengBox" style="display:none"><div class="form"><input id="pJudul" placeholder="Judul *"><select id="pKelas"><option value="Semua Kelas">Semua Kelas</option><option>9A</option><option>9B</option><option>9C</option></select><textarea id="pIsi" class="full" rows="3"></textarea><div class="full"><button class="btn btn-green" id="btnSimpanPeng">📢 Publish</button> <button class="btn btn-gray" id="btnBatalPeng">Batal</button></div></div></div>
+      <div class="card"><div id="listPeng"></div></div>
+    </section>
+
+    <!-- NILAI -->
+    <section id="sec-nilai" class="page">
+      <div class="topbar"><div><h1>🏆 Hasil & Nilai</h1></div><button class="btn btn-blue" id="btnBukaNilai">+ Input Nilai</button></div>
+      <div class="card" id="formNilaiBox" style="display:none"><div class="form"><select id="nSiswa"></select><select id="nMapel"><option>Tugas - Flowchart</option><option>CBT - Berpikir Komputasional</option><option>Ujian Harian</option></select><input type="number" id="nNilai" placeholder="Nilai 0-100"><div class="full"><button class="btn btn-green" id="btnSimpanNilai">💾 Simpan</button> <button class="btn btn-gray" id="btnBatalNilai">Batal</button></div></div></div>
+      <div class="card"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Penilaian</th><th>Nilai</th><th>Aksi</th></tr></thead><tbody id="tbodyNilai"></tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modalCBT"><div class="modal-box"><h2 id="modalJudulCBT">Kerjakan CBT</h2><div id="modalSoalCBT" style="margin:14px 0"></div><button class="btn btn-green" id="btnSelesaiCBT">✅ Selesai</button> <button class="btn btn-gray" id="btnBatalCBTModal">Batal</button></div></div>
+<div class="toast" id="toastEl">✅ Berhasil!</div>
 
 <script>
-// ===== SEMUA EVENT DIPASANG PAKAI addEventListener - PASTI JALAN =====
-let users = JSON.parse(localStorage.getItem('users_informatika')||'[]');
-let role='guru', tab='login', kelasLogin='Semua', namaLogin='', userAktif=null, cbtAktif=-1, editMateri=-1, editTugas=-1, editNilai=-1;
-let dataSiswa=[['24001','Ahmad Fauzi','9A','Laki-laki','0812-3456-7890'],['24002','Siti Nurhaliza','9B','Perempuan','0813-9876-5432'],['24003','Budi Santoso','9C','Laki-laki','0812-1111-2222'],['24004','Dewi Lestari','9D','Perempuan','0815-3333-4444'],['24005','Raka Pratama','9A','Laki-laki','0812-9999-8888'],['24006','Putri Ayu','9B','Perempuan','0813-7777-6666']];
-let dataMateri=[{judul:'Berpikir Komputasional',kelas:'Semua Kelas',desk:'Dekomposisi, pola, abstraksi.',file:'Bab1.pdf',status:'publish'},{judul:'Algoritma & Flowchart',kelas:'9A',desk:'Flowchart dasar.',file:'Flowchart.pptx',status:'publish'}];
-let dataTugas=[{judul:'Tugas 1: Flowchart',kelas:'Semua Kelas',deadline:'2026-12-15',desk:'Buat flowchart genap/ganjil.',kumpul:12},{judul:'Tugas 2: Scratch Game',kelas:'9A',deadline:'2026-12-18',desk:'Buat game Scratch.',kumpul:8},{judul:'Tugas 3: Python Dasar',kelas:'9B',deadline:'2026-12-20',desk:'Program print nama.',kumpul:6},{judul:'Tugas 4: Jaringan',kelas:'Semua Kelas',deadline:'2026-12-22',desk:'Gambar topologi.',kumpul:10}];
-let dataCBT=[{judul:'CBT 1: Berpikir Komputasional',kelas:'Semua Kelas',durasi:30,status:'publish',soal:[{q:'Apa itu Dekomposisi?',opt:['Memecah masalah jadi kecil','Menghafal','Bermain','Menonton'],jawab:0},{q:'Urutan langkah disebut...',opt:['Algoritma','Mouse','Keyboard','Monitor'],jawab:0}]},{judul:'CBT 2: Algoritma',kelas:'9A',durasi:20,status:'publish',soal:[{q:'Simbol belah ketupat untuk...',opt:['Keputusan','Mulai','Cetak','Selesai'],jawab:0}]}];
-let dataPeng=[{judul:'Ujian CBT Senin Depan',kelas:'Semua Kelas',isi:'Ujian CBT Bab 1-2. Belajar di menu Materi.',dibaca:false},{judul:'Deadline Tugas Flowchart',kelas:'Semua Kelas',isi:'Deadline Senin 23.59.',dibaca:false}];
-let dataNilai=[{nama:'Ahmad Fauzi',kelas:'9A',mapel:'CBT - Berpikir Komputasional',nilai:88},{nama:'Siti Nurhaliza',kelas:'9B',mapel:'CBT - Berpikir Komputasional',nilai:92},{nama:'Budi Santoso',kelas:'9C',mapel:'Tugas - Flowchart',nilai:75},{nama:'Dewi Lestari',kelas:'9D',mapel:'Tugas - Flowchart',nilai:85}];
-let chart1,chart2;
-const $=id=>document.getElementById(id);
+console.log('JS JALAN - kalau kamu lihat ini di F12, JS tidak mati');
+var users = [];
+try{ users = JSON.parse(localStorage.getItem('users_final')||'[]'); }catch(e){ users=[]; }
+var role='guru', tab='login', kelasLogin='Semua', namaLogin='', cbtAktif=-1, editMateri=-1, editTugas=-1, editNilai=-1;
+var dataSiswa=[['24001','Ahmad Fauzi','9A'],['24002','Siti Nurhaliza','9B'],['24003','Budi Santoso','9C'],['24004','Dewi Lestari','9D'],['24005','Raka Pratama','9A'],['24006','Putri Ayu','9B']];
+var dataMateri=[{judul:'Berpikir Komputasional',kelas:'Semua Kelas',desk:'Dekomposisi, pola.',file:'Bab1.pdf',status:'publish'},{judul:'Algoritma & Flowchart',kelas:'9A',desk:'Flowchart dasar.',file:'Flowchart.pptx',status:'publish'}];
+var dataTugas=[{judul:'Tugas 1: Flowchart',kelas:'Semua Kelas',deadline:'2026-12-15',desk:'Buat flowchart.',kumpul:12},{judul:'Tugas 2: Scratch',kelas:'9A',deadline:'2026-12-18',desk:'Buat game.',kumpul:8}];
+var dataCBT=[{judul:'CBT 1: Berpikir Komputasional',kelas:'Semua Kelas',durasi:30,soal:[{q:'Apa itu Dekomposisi?',opt:['Memecah masalah jadi kecil','Menghafal','Bermain','Menonton'],jawab:0},{q:'Urutan langkah disebut?',opt:['Algoritma','Mouse','Keyboard','Monitor'],jawab:0}]}];
+var dataPeng=[{judul:'Ujian CBT Senin Depan',kelas:'Semua Kelas',isi:'Belajar Bab 1-2.',dibaca:false}];
+var dataNilai=[{nama:'Ahmad Fauzi',kelas:'9A',mapel:'CBT - Berpikir Komputasional',nilai:88},{nama:'Siti Nurhaliza',kelas:'9B',mapel:'CBT - Berpikir Komputasional',nilai:92}];
+var chart1, chart2;
+function $(id){ return document.getElementById(id); }
+function toast(m){ var t=$('toastEl'); t.textContent=m; t.style.display='block'; setTimeout(function(){ t.style.display='none'; },2500); }
+function showErr(m){ $('errMsg').textContent=m; $('errMsg').style.display='block'; $('okMsg').style.display='none'; }
+function showOk(m){ $('okMsg').textContent=m; $('okMsg').style.display='block'; $('errMsg').style.display='none'; }
+function hideMsg(){ $('errMsg').style.display='none'; $('okMsg').style.display='none'; }
+function simpanUsers(){ localStorage.setItem('users_final', JSON.stringify(users)); updateInfo(); }
+function updateInfo(){ $('jmlAkun').textContent=users.length; $('listAkunInfo').innerHTML = users.length? users.map(function(u){ return (u.role==='guru'?'👩‍🏫':'🧑‍🎓')+' '+u.username+' ('+u.nama+' • '+u.role+')'; }).join('<br>') : 'Belum ada akun. Klik Daftar dulu.'; }
 
-function simpanUsers(){localStorage.setItem('users_informatika',JSON.stringify(users)); updateInfoAkun();}
-function updateInfoAkun(){ $('jumlahAkun').textContent=users.length; $('listAkunInfo').innerHTML= users.length? users.map(u=>`${u.role==='guru'?'👩‍🏫':'🧑‍🎓'} <b>${u.username}</b> (${u.nama} • ${u.role} ${u.kelas!=='Semua'?'• '+u.kelas:''})`).join('<br>') : 'Belum ada akun. Klik Daftar Akun Baru.'; }
-function showErr(m){$('errBox').textContent=m;$('errBox').style.display='block';$('okBox').style.display='none';}
-function showOk(m){$('okBox').textContent=m;$('okBox').style.display='block';$('errBox').style.display='none';}
-function hideMsg(){$('errBox').style.display='none';$('okBox').style.display='none';}
-function showToast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800);}
-function predikat(n){if(n>=90)return'🏆 A';if(n>=80)return'🥇 B';if(n>=70)return'🥈 C';if(n>=60)return'🥉 D';return'❌ E';}
-
-// ===== FIX UTAMA: ROLE & TAB PAKAI LISTENER =====
 function pilihRole(r){
   role=r;
-  $('btnGuru').classList.toggle('active', r==='guru');
-  $('btnSiswa').classList.toggle('active', r==='siswa');
-  $('fieldKelas').style.display = r==='siswa' ? 'block' : 'none';
-  $('roleInfo').textContent = r==='guru' ? '✅ Role terpilih: GURU (Biru/Ungu)' : '✅ Role terpilih: SISWA (Hijau/Tosca)';
-  $('roleInfo').style.color = r==='guru' ? '#2563eb' : '#16a34a';
-  const btn=$('btnLogin');
-  btn.className='btn-login '+(r==='guru'?'guru-bg':'siswa-bg');
-  btn.textContent = tab==='login' ? (r==='guru'?'Masuk sebagai Guru →':'Masuk sebagai Siswa →') : (r==='guru'?'📝 Buat Akun Guru →':'📝 Buat Akun Siswa →');
+  $('roleGuruBtn').classList.toggle('active', r==='guru');
+  $('roleSiswaBtn').classList.toggle('active', r==='siswa');
+  $('fieldKelasBox').style.display = (r==='siswa'?'block':'none');
+  $('roleInfo').textContent = (r==='guru'?'✅ Role: GURU':'✅ Role: SISWA');
+  $('roleInfo').style.color = (r==='guru'?'#2563eb':'#16a34a');
+  var b=$('btnMasuk');
+  b.className='btn-login '+(r==='siswa'?'siswa-bg':'');
+  b.textContent = tab==='login' ? (r==='guru'?'Masuk sebagai Guru →':'Masuk sebagai Siswa →') : (r==='guru'?'📝 Buat Akun Guru →':'📝 Buat Akun Siswa →');
   hideMsg();
 }
 function gantiTab(t){
   tab=t;
-  $('tabLogin').classList.toggle('active', t==='login');
-  $('tabDaftar').classList.toggle('active', t==='daftar');
-  $('fieldNama').style.display = t==='daftar' ? 'block' : 'none';
-  $('btnLogin').textContent = t==='login' ? (role==='guru'?'Masuk sebagai Guru →':'Masuk sebagai Siswa →') : (role==='guru'?'📝 Buat Akun Guru →':'📝 Buat Akun Siswa →');
-  $('hintBawah').innerHTML = t==='login' ? 'Belum punya akun? Klik tab <b>Daftar Akun Baru</b> di atas.' : 'Sudah punya akun? Klik tab <b>Login</b> untuk masuk.';
-  hideMsg();
-  // Pastikan role tetap sesuai setelah ganti tab
+  $('tabLoginBtn').classList.toggle('active', t==='login');
+  $('tabDaftarBtn').classList.toggle('active', t==='daftar');
+  $('fieldNamaBox').style.display = (t==='daftar'?'block':'none');
   pilihRole(role);
 }
-// Pasang listener - ini yang bikin tombol pasti berfungsi
-$('btnGuru').addEventListener('click', ()=>pilihRole('guru'));
-$('btnSiswa').addEventListener('click', ()=>pilihRole('siswa'));
-$('tabLogin').addEventListener('click', ()=>gantiTab('login'));
-$('tabDaftar').addEventListener('click', ()=>gantiTab('daftar'));
-$('btnShowPass').addEventListener('click', ()=>{ const p=$('password'); p.type=p.type==='password'?'text':'password'; });
-$('btnLogin').addEventListener('click', ()=>{ if(tab==='login') loginReal(); else daftarReal(); });
-$('username').addEventListener('keydown', e=>{ if(e.key==='Enter'){ if(tab==='login') loginReal(); else daftarReal(); }});
-$('password').addEventListener('keydown', e=>{ if(e.key==='Enter'){ if(tab==='login') loginReal(); else daftarReal(); }});
-$('btnToggle').addEventListener('click', ()=>$('sidebar').classList.toggle('open'));
-$('btnLogout').addEventListener('click', ()=>location.reload());
-$('btnDashMateri').addEventListener('click', ()=>showSection('materi'));
+$('roleGuruBtn').addEventListener('click', function(){ pilihRole('guru'); });
+$('roleSiswaBtn').addEventListener('click', function(){ pilihRole('siswa'); });
+$('tabLoginBtn').addEventListener('click', function(){ gantiTab('login'); });
+$('tabDaftarBtn').addEventListener('click', function(){ gantiTab('daftar'); });
+$('btnMasuk').addEventListener('click', function(){ if(tab==='login') loginReal(); else daftarReal(); });
 
 function daftarReal(){
-  const nama=$('namaLengkap').value.trim(), u=$('username').value.trim().toLowerCase(), p=$('password').value.trim(), kelas=$('loginKelas').value;
-  if(!nama) return showErr('❌ Nama lengkap wajib diisi!');
-  if(!u||u.length<3) return showErr('❌ Username minimal 3 huruf!');
-  if(/\s/.test(u)) return showErr('❌ Username tidak boleh ada spasi!');
-  if(p.length<4) return showErr('❌ Password minimal 4 karakter!');
-  if(users.find(x=>x.username===u)) return showErr('❌ Username "'+u+'" sudah dipakai!');
-  users.push({nama,username:u,password:p,role,kelas:role==='siswa'?kelas:'Semua',dibuat:new Date().toLocaleDateString('id-ID')});
+  var nama=$('inputNama').value.trim(), u=$('inputUsername').value.trim().toLowerCase(), p=$('inputPassword').value.trim(), kelas=$('inputKelas').value;
+  if(!nama) return showErr('❌ Nama wajib diisi!');
+  if(u.length<3) return showErr('❌ Username min 3 huruf!');
+  if(p.length<4) return showErr('❌ Password min 4 karakter!');
+  for(var i=0;i<users.length;i++){ if(users[i].username===u) return showErr('❌ Username sudah dipakai!'); }
+  users.push({nama:nama,username:u,password:p,role:role,kelas:role==='siswa'?kelas:'Semua',dibuat:new Date().toLocaleDateString('id-ID')});
   simpanUsers();
-  if(role==='siswa' && !dataSiswa.find(s=>s[1].toLowerCase()===nama.toLowerCase())) dataSiswa.push(['24'+(100+dataSiswa.length),nama,kelas,'-','-']);
-  showOk('✅ Akun berhasil dibuat! @'+u+' | '+role.toUpperCase()+(role==='siswa'?' | '+kelas:'')+' — Sekarang silakan Login.');
-  $('password').value=''; setTimeout(()=>gantiTab('login'),1000);
+  showOk('✅ Akun dibuat! @'+u+' ('+role+') - Sekarang klik Login.');
+  $('inputPassword').value='';
+  setTimeout(function(){ gantiTab('login'); },900);
 }
 function loginReal(){
-  const u=$('username').value.trim().toLowerCase(), p=$('password').value.trim();
-  if(users.length===0) return showErr('❌ Belum ada akun! Buat dulu di tab Daftar Akun Baru.');
+  var u=$('inputUsername').value.trim().toLowerCase(), p=$('inputPassword').value.trim();
+  if(users.length===0) return showErr('❌ Belum ada akun! Klik Daftar dulu.');
   if(!u||!p) return showErr('❌ Username & Password wajib diisi!');
-  const akun=users.find(x=>x.username===u && x.password===p && x.role===role);
+  var akun=null;
+  for(var i=0;i<users.length;i++){ if(users[i].username===u && users[i].password===p && users[i].role===role){ akun=users[i]; break; } }
   if(!akun){
-    const ada=users.find(x=>x.username===u);
-    if(ada && ada.password!==p) return showErr('❌ Password salah untuk @'+u);
-    if(ada && ada.role!==role) return showErr('❌ Akun @'+u+' adalah '+ada.role.toUpperCase()+'. Pilih role '+ada.role.toUpperCase()+'!');
-    return showErr('❌ Akun tidak ditemukan! Cek username / role / password.');
+    var ada=null; for(var j=0;j<users.length;j++){ if(users[j].username===u) ada=users[j]; }
+    if(ada && ada.password!==p) return showErr('❌ Password salah!');
+    if(ada && ada.role!==role) return showErr('❌ Akun @'+u+' adalah '+ada.role.toUpperCase()+', pilih role '+ada.role.toUpperCase()+'!');
+    return showErr('❌ Akun tidak ditemukan!');
   }
-  userAktif=akun; namaLogin=akun.nama; kelasLogin=akun.kelas;
-  $('userAkun').textContent='@'+akun.username+' • '+akun.dibuat;
+  namaLogin=akun.nama; kelasLogin=akun.kelas;
+  $('loginPage').style.display='none';
+  $('appPage').classList.add('show');
+  $('namaUserEl').textContent=namaLogin;
+  $('akunUserEl').textContent='@'+akun.username;
   if(role==='guru'){
-    $('sidebar').classList.remove('siswa-theme');
-    $('namaUser').textContent=namaLogin; $('roleUser').textContent='Guru • Online'; $('avatarUser').textContent='👩‍🏫';
-    $('brandSub').textContent='Guru • Semua Kelas'; $('judulDashboard').textContent='Dashboard Guru 👋'; $('subDashboard').textContent='Halo, '+namaLogin;
-    $('subKelas').textContent='Data siswa • Semua Kelas'; $('filterKelas').disabled=false;
+    $('sidebarEl').classList.remove('siswa-theme');
+    $('avatarEl').textContent='👩‍🏫'; $('roleUserEl').textContent='Guru • Online'; $('brandSub').textContent='Guru • Semua Kelas';
+    $('judulDash').textContent='Dashboard Guru 👋'; $('subDash').textContent='Halo, '+namaLogin;
+    $('subKelas').textContent='Data siswa • Semua Kelas';
   } else {
-    $('sidebar').classList.add('siswa-theme');
-    $('namaUser').textContent=namaLogin+' • '+kelasLogin; $('roleUser').textContent='Siswa • Kelas '+kelasLogin; $('avatarUser').textContent='🧑‍🎓';
-    $('brandSub').textContent='Siswa • Kelas '+kelasLogin; $('judulDashboard').textContent='Halo, '+namaLogin+' 👋 Kelas '+kelasLogin; $('subDashboard').textContent='Hanya Kelas '+kelasLogin;
-    $('subKelas').textContent='Hanya Kelas '+kelasLogin; $('filterKelas').value=kelasLogin; $('filterKelas').disabled=true;
+    $('sidebarEl').classList.add('siswa-theme');
+    $('avatarEl').textContent='🧑‍🎓'; $('roleUserEl').textContent='Siswa • Kelas '+kelasLogin; $('brandSub').textContent='Siswa • Kelas '+kelasLogin;
+    $('judulDash').textContent='Halo, '+namaLogin+' 👋 Kelas '+kelasLogin; $('subDash').textContent='Hanya Kelas '+kelasLogin;
+    $('subKelas').textContent='Hanya Kelas '+kelasLogin;
   }
-  $('loginWrap').style.display='none'; renderAll(); initChart();
+  renderAll(); initChart();
 }
+$('btnKeluar').addEventListener('click', function(e){ e.preventDefault(); location.reload(); });
 
-// ===== NAVIGASI MENU - FIX =====
-function showSection(id){
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-  $(id).classList.add('active');
-  document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.dataset.target===id));
-  $('sidebar').classList.remove('open'); window.scrollTo({top:0,behavior:'smooth'});
+// NAVIGASI - ID UNIK sec-xxx
+function showPage(id){
+  var pages=document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++){ pages[i].classList.remove('show'); }
+  var target=$(id);
+  if(target) target.classList.add('show');
+  var links=document.querySelectorAll('.nav-link');
+  for(var j=0;j<links.length;j++){ links[j].classList.toggle('active', links[j].getAttribute('data-page')===id); }
+  window.scrollTo(0,0);
 }
-document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',()=>showSection(a.dataset.target)));
+var navLinks=document.querySelectorAll('.nav-link');
+for(var k=0;k<navLinks.length;k++){
+  navLinks[k].addEventListener('click', function(e){
+    e.preventDefault();
+    var pg=this.getAttribute('data-page');
+    showPage(pg);
+    history.replaceState(null,'','#'+pg);
+  });
+}
+$('btnDashMateri').addEventListener('click', function(){ showPage('sec-materi'); });
 
-function renderAll(){renderSiswa();renderMateri();renderTugas();renderCBT();renderPeng();renderNilai();renderAkunGuru();}
-function renderSiswa(){const tb=$('tbodySiswa');tb.innerHTML='';let l=dataSiswa;if(role==='siswa')l=l.filter(r=>r[2]===kelasLogin);const fk=$('filterKelas').value;if(fk)l=l.filter(r=>r[2]===fk);const q=$('cariSiswa').value.toLowerCase();if(q)l=l.filter(r=>r[1].toLowerCase().includes(q));l.forEach(r=>{tb.innerHTML+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="aksi">${role==='guru'?`<button class="btn btn-small btn-del" onclick="hapusSiswa('${r[1]}')">🗑️ Hapus</button>`:'👀'}</td></tr>`;});$('totalSiswa').textContent=l.length;}
-function hapusSiswa(n){if(confirm('Hapus '+n+'?')){dataSiswa=dataSiswa.filter(r=>r[1]!==n);renderSiswa();}}
-$('filterKelas').addEventListener('change',renderSiswa); $('cariSiswa').addEventListener('keyup',renderSiswa);
-$('btnTambahSiswa').addEventListener('click',()=>{const n=prompt('Nama siswa:');if(!n)return;dataSiswa.push(['24'+(100+dataSiswa.length),n,kelasLogin==='Semua'?'9A':kelasLogin,'Laki-laki','-']);renderSiswa();});
-$('btnBuatAkunSiswa').addEventListener('click',()=>{
-  const nama=prompt('Nama Lengkap Siswa:');if(!nama)return;
-  const u=prompt('Username (tanpa spasi):',nama.toLowerCase().replace(/\s/g,'_'));if(!u)return;
-  const p=prompt('Password (min 4):','siswa123');if(!p||p.length<4){alert('Password min 4!');return;}
-  const kelas=prompt('Kelas (9A-9J):','9A')||'9A';
-  if(users.find(x=>x.username===u.toLowerCase())){alert('Username sudah dipakai!');return;}
-  users.push({nama,username:u.toLowerCase(),password:p,role:'siswa',kelas,dibuat:new Date().toLocaleDateString('id-ID')});simpanUsers();
-  if(!dataSiswa.find(s=>s[1]===nama))dataSiswa.push(['24'+(100+dataSiswa.length),nama,kelas,'-','-']);
-  renderSiswa();renderAkunGuru();alert('✅ Akun Siswa dibuat!\nUsername: '+u.toLowerCase()+'\nPassword: '+p+'\nKelas: '+kelas);
+function renderAll(){ renderSiswa(); renderMateri(); renderTugas(); renderCBT(); renderPeng(); renderNilai(); renderAkunGuru(); }
+function predikat(n){ if(n>=90) return '🏆 A'; if(n>=80) return '🥇 B'; if(n>=70) return '🥈 C'; return '❌ D'; }
+function renderSiswa(){
+  var tb=$('tbodySiswa'); tb.innerHTML='';
+  var list=dataSiswa;
+  if(role==='siswa') list=list.filter(function(r){ return r[2]===kelasLogin; });
+  list.forEach(function(r){
+    tb.innerHTML += '<tr><td>2400'+r[0].slice(-1)+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+(role==='guru'?'<button class="btn btn-red btn-small" onclick="hapusSiswa(\''+r[1]+'\')">🗑️ Hapus</button>':'👀')+'</td></tr>';
+  });
+  $('statSiswa').textContent=list.length;
+}
+function hapusSiswa(n){ if(confirm('Hapus '+n+'?')){ dataSiswa=dataSiswa.filter(function(r){ return r[1]!==n; }); renderSiswa(); } }
+$('btnTambahSiswa').addEventListener('click', function(){ var n=prompt('Nama siswa:'); if(!n) return; dataSiswa.push(['x',n,kelasLogin==='Semua'?'9A':kelasLogin]); renderSiswa(); });
+$('btnBuatAkunSiswa').addEventListener('click', function(){
+  var nama=prompt('Nama Siswa:'); if(!nama) return;
+  var u=prompt('Username:', nama.toLowerCase().replace(/\s/g,'_')); if(!u) return;
+  var p=prompt('Password:', 'siswa123'); if(!p||p.length<4){ alert('Password min 4!'); return; }
+  var kelas=prompt('Kelas:', '9A')||'9A';
+  if(users.some(function(x){ return x.username===u.toLowerCase(); })){ alert('Username sudah dipakai!'); return; }
+  users.push({nama:nama,username:u.toLowerCase(),password:p,role:'siswa',kelas:kelas,dibuat:new Date().toLocaleDateString('id-ID')});
+  simpanUsers(); renderAkunGuru(); alert('✅ Akun dibuat!\nUsername: '+u.toLowerCase()+'\nPassword: '+p+'\nKelas: '+kelas);
 });
-function renderAkunGuru(){const el=$('listAkunGuru');if(!el)return;el.innerHTML=users.length?users.map((u,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px"><div style="font-size:13px">${u.role==='guru'?'👩‍🏫':'🧑‍🎓'} <b>${u.nama}</b> • @${u.username} • ${u.role} ${u.kelas!=='Semua'?'• '+u.kelas:''}</div><button class="btn btn-small btn-del" onclick="hapusAkun(${i})">🗑️ Hapus Akun</button></div>`).join(''):'<p style="font-size:13px;color:#64748b">Belum ada akun.</p>';}
-function hapusAkun(i){if(confirm('Hapus akun @'+users[i].username+'?')){users.splice(i,1);simpanUsers();renderAkunGuru();showToast('🗑️ Akun dihapus');}}
+function renderAkunGuru(){
+  var el=$('listAkunGuru'); if(!el) return;
+  el.innerHTML = users.length? users.map(function(u,i){ return '<div style="display:flex;justify-content:space-between;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px"><span>'+(u.role==='guru'?'👩‍🏫':'🧑‍🎓')+' <b>'+u.nama+'</b> • @'+u.username+' • '+u.role+'</span><button class="btn btn-red btn-small" onclick="hapusAkun('+i+')">🗑️ Hapus Akun</button></div>'; }).join('') : '<p style="font-size:13px;color:#64748b">Belum ada akun.</p>';
+}
+function hapusAkun(i){ if(confirm('Hapus akun @'+users[i].username+'?')){ users.splice(i,1); simpanUsers(); renderAkunGuru(); toast('🗑️ Akun dihapus'); } }
 
-function simpanMateri(st){const j=$('mJudul').value.trim();if(!j){alert('Judul wajib!');return;}const o={judul:j,kelas:$('mKelas').value,desk:$('mDesk').value||'-',file:$('mFile').files[0]?.name||'Tanpa file',status:st};if(editMateri>=0)dataMateri[editMateri]=o;else dataMateri.unshift(o);editMateri=-1;$('mJudul').value='';$('mDesk').value='';renderMateri();showToast('✅ Materi tersimpan');}
-$('btnMateriPublish').addEventListener('click',()=>simpanMateri('publish')); $('btnMateriDraft').addEventListener('click',()=>simpanMateri('draft'));
-function renderMateri(){const w=$('listMateri');w.innerHTML='';let l=dataMateri;if(role==='siswa')l=l.filter(m=>(m.kelas==='Semua Kelas'||m.kelas===kelasLogin)&&m.status==='publish');l.forEach((m,i)=>{const idx=dataMateri.indexOf(m);w.innerHTML+=`<div class="item-card"><span class="tag tag-kelas">${m.kelas}</span> <span class="tag ${m.status==='publish'?'tag-pub':'tag-draft'}">${m.status}</span><h3 style="margin:8px 0">${m.judul}</h3><p style="font-size:13px;color:#64748b">📎 ${m.file}</p><p style="font-size:13px">${m.desk}</p>${role==='guru'?`<div style="display:flex;gap:6px;margin-top:10px"><button class="btn btn-small btn-blue" onclick="editMateri(${idx})">✏️ Edit</button><button class="btn btn-small btn-del" onclick="hapusMateri(${idx})">🗑️ Hapus</button></div>`:`<button class="btn btn-small btn-blue" style="margin-top:10px" onclick="showToast('📖 Membuka materi...')">📖 Buka</button>`}</div>`;});$('badgeMateri').textContent=dataMateri.length;$('totalMateriStat').textContent=dataMateri.filter(m=>m.status==='publish').length;}
-function editMateri(i){const m=dataMateri[i];editMateri=i;$('mJudul').value=m.judul;$('mKelas').value=m.kelas;$('mDesk').value=m.desk;showSection('materi');}
-function hapusMateri(i){if(confirm('Hapus?')){dataMateri.splice(i,1);renderMateri();}}
+$('btnMateriPublish').addEventListener('click', function(){ simpanMateri('publish'); });
+$('btnMateriDraft').addEventListener('click', function(){ simpanMateri('draft'); });
+function simpanMateri(st){
+  var j=$('mJudul').value.trim(); if(!j){ alert('Judul wajib!'); return; }
+  var o={judul:j,kelas:$('mKelas').value,desk:$('mDesk').value||'-',file:$('mFile').files[0]?$('mFile').files[0].name:'Tanpa file',status:st};
+  if(editMateri>=0) dataMateri[editMateri]=o; else dataMateri.unshift(o);
+  editMateri=-1; $('mJudul').value=''; $('mDesk').value=''; renderMateri(); toast('✅ Materi tersimpan');
+}
+function renderMateri(){
+  var w=$('listMateri'); w.innerHTML='';
+  var list=dataMateri;
+  if(role==='siswa') list=list.filter(function(m){ return (m.kelas==='Semua Kelas'||m.kelas===kelasLogin)&&m.status==='publish'; });
+  list.forEach(function(m){
+    var idx=dataMateri.indexOf(m);
+    w.innerHTML += '<div class="card"><span class="tag tag-kelas">'+m.kelas+'</span> <span class="tag tag-pub">'+m.status+'</span><h2 style="margin:8px 0">'+m.judul+'</h2><p>📎 '+m.file+'</p><p>'+m.desk+'</p><div style="margin-top:10px">'+(role==='guru'?'<button class="btn btn-blue btn-small" onclick="editMateri('+idx+')">✏️ Edit</button> <button class="btn btn-red btn-small" onclick="hapusMateri('+idx+')">🗑️ Hapus</button>':'<button class="btn btn-blue btn-small" onclick="toast(\'📖 Membuka materi...\')">📖 Buka</button>')+'</div></div>';
+  });
+  $('statMateri').textContent=dataMateri.filter(function(m){ return m.status==='publish'; }).length;
+}
+function editMateri(i){ var m=dataMateri[i]; editMateri=i; $('mJudul').value=m.judul; $('mKelas').value=m.kelas; $('mDesk').value=m.desk; }
+function hapusMateri(i){ if(confirm('Hapus?')){ dataMateri.splice(i,1); renderMateri(); } }
 
-$('btnBukaTugas').addEventListener('click',()=>{editTugas=-1;$('formTugasBox').style.display='block';});
-$('btnBatalTugas').addEventListener('click',()=>$('formTugasBox').style.display='none');
-$('btnSimpanTugas').addEventListener('click',()=>{const j=$('tJudul').value.trim();if(!j){alert('Judul wajib!');return;}const o={judul:j,kelas:$('tKelas').value,deadline:$('tDeadline').value||'2026-12-31',desk:$('tDesk').value||'-',kumpul:0};if(editTugas>=0)dataTugas[editTugas]=o;else dataTugas.unshift(o);$('formTugasBox').style.display='none';renderTugas();showToast('✅ Tugas tersimpan');});
-function renderTugas(){const w=$('listTugas');w.innerHTML='';let l=dataTugas;if(role==='siswa')l=l.filter(t=>t.kelas==='Semua Kelas'||t.kelas===kelasLogin);l.forEach(t=>{const idx=dataTugas.indexOf(t);w.innerHTML+=`<div class="item-card"><span class="tag tag-kelas">${t.kelas}</span><h3 style="margin:8px 0">${t.judul}</h3><p style="font-size:13px;color:#64748b">📅 ${t.deadline} • 👥 ${t.kumpul}</p><p style="font-size:13px">${t.desk}</p><div style="display:flex;gap:6px;margin-top:10px">${role==='guru'?`<button class="btn btn-small btn-blue" onclick="editTugas(${idx})">✏️ Edit</button><button class="btn btn-small btn-del" onclick="hapusTugas(${idx})">🗑️ Hapus</button>`:`<button class="btn btn-small btn-green" onclick="kumpulTugas(${idx})">📤 Kumpulkan</button>`}</div></div>`;});$('badgeTugas').textContent=dataTugas.length;}
-function editTugas(i){const t=dataTugas[i];editTugas=i;$('formTugasBox').style.display='block';$('tJudul').value=t.judul;$('tKelas').value=t.kelas;$('tDeadline').value=t.deadline;$('tDesk').value=t.desk;}
-function hapusTugas(i){if(confirm('Hapus?')){dataTugas.splice(i,1);renderTugas();}}
-function kumpulTugas(i){const link=prompt('Tempel link tugas:');if(link===null)return;dataTugas[i].kumpul++;renderTugas();showToast('✅ Tugas dikumpulkan!');}
+$('btnBukaTugas').addEventListener('click', function(){ editTugas=-1; $('formTugasBox').style.display='block'; });
+$('btnBatalTugas').addEventListener('click', function(){ $('formTugasBox').style.display='none'; });
+$('btnSimpanTugas').addEventListener('click', function(){
+  var j=$('tJudul').value.trim(); if(!j){ alert('Judul wajib!'); return; }
+  var o={judul:j,kelas:$('tKelas').value,deadline:$('tDeadline').value||'2026-12-31',desk:$('tDesk').value||'-',kumpul:0};
+  if(editTugas>=0) dataTugas[editTugas]=o; else dataTugas.unshift(o);
+  $('formTugasBox').style.display='none'; renderTugas(); toast('✅ Tugas tersimpan');
+});
+function renderTugas(){
+  var w=$('listTugas'); w.innerHTML='';
+  var list=dataTugas;
+  if(role==='siswa') list=list.filter(function(t){ return t.kelas==='Semua Kelas'||t.kelas===kelasLogin; });
+  list.forEach(function(t){
+    var idx=dataTugas.indexOf(t);
+    w.innerHTML += '<div class="card"><span class="tag tag-kelas">'+t.kelas+'</span><h2 style="margin:8px 0">'+t.judul+'</h2><p>📅 '+t.deadline+' • 👥 '+t.kumpul+'</p><p>'+t.desk+'</p><div style="margin-top:10px">'+(role==='guru'?'<button class="btn btn-blue btn-small" onclick="editTugas('+idx+')">✏️ Edit</button> <button class="btn btn-red btn-small" onclick="hapusTugas('+idx+')">🗑️ Hapus</button>':'<button class="btn btn-green btn-small" onclick="kumpulTugas('+idx+')">📤 Kumpulkan</button>')+'</div></div>';
+  });
+}
+function editTugas(i){ var t=dataTugas[i]; editTugas=i; $('formTugasBox').style.display='block'; $('tJudul').value=t.judul; $('tKelas').value=t.kelas; $('tDeadline').value=t.deadline; $('tDesk').value=t.desk; }
+function hapusTugas(i){ if(confirm('Hapus?')){ dataTugas.splice(i,1); renderTugas(); } }
+function kumpulTugas(i){ var l=prompt('Tempel link tugas:'); if(l===null) return; dataTugas[i].kumpul++; renderTugas(); toast('✅ Tugas dikumpulkan!'); }
 
-$('btnBukaCBT').addEventListener('click',()=>$('formCBTBox').style.display='block');
-$('btnBatalCBT').addEventListener('click',()=>$('formCBTBox').style.display='none');
-$('btnSimpanCBT').addEventListener('click',()=>{const j=$('cJudul').value.trim();if(!j){alert('Judul wajib!');return;}const soal=[{q:'Apa itu Dekomposisi?',opt:['Memecah masalah jadi kecil','Menghafal','Bermain','Menonton'],jawab:0},{q:'Urutan langkah disebut...',opt:['Algoritma','Mouse','Keyboard','Monitor'],jawab:0}];dataCBT.unshift({judul:j,kelas:$('cKelas').value,durasi:+$('cDurasi').value||30,status:'publish',soal});$('formCBTBox').style.display='none';renderCBT();showToast('✅ Ujian tersimpan');});
-function renderCBT(){const w=$('listCBT');w.innerHTML='';let l=dataCBT;if(role==='siswa')l=l.filter(c=>c.kelas==='Semua Kelas'||c.kelas===kelasLogin);l.forEach(c=>{const idx=dataCBT.indexOf(c);w.innerHTML+=`<div class="item-card"><span class="tag tag-kelas">${c.kelas}</span><h3 style="margin:8px 0">${c.judul}</h3><p style="font-size:13px">⏱ ${c.durasi} menit • ❓ ${c.soal.length} soal</p><div style="margin-top:10px">${role==='guru'?`<button class="btn btn-small btn-del" onclick="hapusCBT(${idx})">🗑️ Hapus</button>`:`<button class="btn btn-small btn-green" onclick="mulaiCBT(${idx})">▶ Kerjakan</button>`}</div></div>`;});$('badgeCBT').textContent=dataCBT.length;}
-function hapusCBT(i){if(confirm('Hapus?')){dataCBT.splice(i,1);renderCBT();}}
-function mulaiCBT(i){cbtAktif=i;const c=dataCBT[i];$('modalJudulCBT').textContent=c.judul;$('modalSoalCBT').innerHTML=c.soal.map((s,si)=>`<div class="soal-box"><b>${si+1}. ${s.q}</b>${s.opt.map((o,oi)=>`<label><input type="radio" name="soal${si}" value="${oi}"> ${o}</label>`).join('')}</div>`).join('');$('modalCBT').classList.add('open');}
-$('btnSelesaiCBT').addEventListener('click',()=>{const c=dataCBT[cbtAktif];let benar=0;c.soal.forEach((s,si)=>{const p=document.querySelector(`input[name="soal${si}"]:checked`);if(p&&+p.value===s.jawab)benar++;});const nilai=Math.round(benar/c.soal.length*100);dataNilai.unshift({nama:namaLogin,kelas:kelasLogin,mapel:'CBT - '+c.judul,nilai});$('modalCBT').classList.remove('open');renderNilai();alert(`🎉 Nilai kamu: ${nilai} (${predikat(nilai)})`);showSection('nilai');});
-$('btnBatalCBTModal').addEventListener('click',()=>$('modalCBT').classList.remove('open'));
+$('btnBukaCBT').addEventListener('click', function(){ $('formCBTBox').style.display='block'; });
+$('btnBatalCBT').addEventListener('click', function(){ $('formCBTBox').style.display='none'; });
+$('btnSimpanCBT').addEventListener('click', function(){
+  var j=$('cJudul').value.trim(); if(!j){ alert('Judul wajib!'); return; }
+  var soal=[{q:'Apa itu Dekomposisi?',opt:['Memecah masalah jadi kecil','Menghafal','Bermain','Menonton'],jawab:0},{q:'Urutan langkah disebut?',opt:['Algoritma','Mouse','Keyboard','Monitor'],jawab:0}];
+  dataCBT.unshift({judul:j,kelas:$('cKelas').value,durasi:+$('cDurasi').value||30,soal:soal});
+  $('formCBTBox').style.display='none'; renderCBT(); toast('✅ Ujian tersimpan');
+});
+function renderCBT(){
+  var w=$('listCBT'); w.innerHTML='';
+  var list=dataCBT;
+  if(role==='siswa') list=list.filter(function(c){ return c.kelas==='Semua Kelas'||c.kelas===kelasLogin; });
+  list.forEach(function(c){
+    var idx=dataCBT.indexOf(c);
+    w.innerHTML += '<div class="card"><span class="tag tag-kelas">'+c.kelas+'</span><h2 style="margin:8px 0">'+c.judul+'</h2><p>⏱ '+c.durasi+' menit • ❓ '+c.soal.length+' soal</p><div style="margin-top:10px">'+(role==='guru'?'<button class="btn btn-red btn-small" onclick="hapusCBT('+idx+')">🗑️ Hapus</button>':'<button class="btn btn-green btn-small" onclick="mulaiCBT('+idx+')">▶ Kerjakan</button>')+'</div></div>';
+  });
+}
+function hapusCBT(i){ if(confirm('Hapus?')){ dataCBT.splice(i,1); renderCBT(); } }
+function mulaiCBT(i){
+  cbtAktif=i; var c=dataCBT[i];
+  $('modalJudulCBT').textContent=c.judul;
+  $('modalSoalCBT').innerHTML = c.soal.map(function(s,si){ return '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:10px"><b>'+(si+1)+'. '+s.q+'</b>'+s.opt.map(function(o,oi){ return '<label style="display:block;font-size:13px;margin:5px 0"><input type="radio" name="soal'+si+'" value="'+oi+'"> '+o+'</label>'; }).join('')+'</div>'; }).join('');
+  $('modalCBT').classList.add('open');
+}
+$('btnSelesaiCBT').addEventListener('click', function(){
+  var c=dataCBT[cbtAktif]; var benar=0;
+  c.soal.forEach(function(s,si){ var p=document.querySelector('input[name="soal'+si+'"]:checked'); if(p && +p.value===s.jawab) benar++; });
+  var nilai=Math.round(benar/c.soal.length*100);
+  dataNilai.unshift({nama:namaLogin,kelas:kelasLogin,mapel:'CBT - '+c.judul,nilai:nilai});
+  $('modalCBT').classList.remove('open'); renderNilai(); alert('🎉 Nilai kamu: '+nilai+' ('+predikat(nilai)+')'); showPage('sec-nilai');
+});
+$('btnBatalCBTModal').addEventListener('click', function(){ $('modalCBT').classList.remove('open'); });
 
-$('btnBukaPeng').addEventListener('click',()=>$('formPengBox').style.display='block');
-$('btnBatalPeng').addEventListener('click',()=>$('formPengBox').style.display='none');
-$('btnSimpanPeng').addEventListener('click',()=>{const j=$('pJudul').value.trim();if(!j){alert('Judul wajib!');return;}dataPeng.unshift({judul:j,kelas:$('pKelas').value,isi:$('pIsi').value||'-',dibaca:false});$('formPengBox').style.display='none';renderPeng();showToast('📢 Pengumuman publish!');});
-function renderPeng(){const w=$('listPeng');w.innerHTML='';let l=dataPeng;if(role==='siswa')l=l.filter(p=>p.kelas==='Semua Kelas'||p.kelas===kelasLogin);l.forEach((p,i)=>{const idx=dataPeng.indexOf(p);w.innerHTML+=`<div class="item-card" style="margin-bottom:12px"><span class="tag tag-kelas">${p.kelas}</span><h3 style="margin:8px 0">${p.judul}</h3><p style="font-size:13px">${p.isi}</p><div style="margin-top:10px">${role==='guru'?`<button class="btn btn-small btn-del" onclick="hapusPeng(${idx})">🗑️ Hapus</button>`:`<button class="btn btn-small ${p.dibaca?'btn-gray':'btn-green'}" onclick="bacaPeng(${idx})">${p.dibaca?'✅ Sudah Dibaca':'👀 Tandai Dibaca'}</button>`}</div></div>`;});$('badgePeng').textContent=dataPeng.length;}
-function hapusPeng(i){if(confirm('Hapus?')){dataPeng.splice(i,1);renderPeng();}}
-function bacaPeng(i){dataPeng[i].dibaca=true;renderPeng();showToast('✅ Dibaca');}
+$('btnBukaPeng').addEventListener('click', function(){ $('formPengBox').style.display='block'; });
+$('btnBatalPeng').addEventListener('click', function(){ $('formPengBox').style.display='none'; });
+$('btnSimpanPeng').addEventListener('click', function(){
+  var j=$('pJudul').value.trim(); if(!j){ alert('Judul wajib!'); return; }
+  dataPeng.unshift({judul:j,kelas:$('pKelas').value,isi:$('pIsi').value||'-',dibaca:false});
+  $('formPengBox').style.display='none'; renderPeng(); toast('📢 Pengumuman publish!');
+});
+function renderPeng(){
+  var w=$('listPeng'); w.innerHTML='';
+  var list=dataPeng;
+  if(role==='siswa') list=list.filter(function(p){ return p.kelas==='Semua Kelas'||p.kelas===kelasLogin; });
+  list.forEach(function(p){
+    var idx=dataPeng.indexOf(p);
+    w.innerHTML += '<div class="card"><span class="tag tag-kelas">'+p.kelas+'</span><h2 style="margin:8px 0">'+p.judul+'</h2><p>'+p.isi+'</p><div style="margin-top:10px">'+(role==='guru'?'<button class="btn btn-red btn-small" onclick="hapusPeng('+idx+')">🗑️ Hapus</button>':'<button class="btn btn-green btn-small" onclick="bacaPeng('+idx+')">'+(p.dibaca?'✅ Sudah Dibaca':'👀 Tandai Dibaca')+'</button>')+'</div></div>';
+  });
+}
+function hapusPeng(i){ if(confirm('Hapus?')){ dataPeng.splice(i,1); renderPeng(); } }
+function bacaPeng(i){ dataPeng[i].dibaca=true; renderPeng(); toast('✅ Dibaca'); }
 
-$('btnBukaNilai').addEventListener('click',()=>{$('formNilaiBox').style.display='block';$('nSiswa').innerHTML=dataSiswa.map(s=>`<option value="${s[1]}|${s[2]}">${s[1]} • ${s[2]}</option>`).join('');});
-$('btnBatalNilai').addEventListener('click',()=>$('formNilaiBox').style.display='none');
-$('btnSimpanNilai').addEventListener('click',()=>{const [nama,kelas]=$('nSiswa').value.split('|');const nilai=+$('nNilai').value;if(isNaN(nilai)){alert('Isi nilai!');return;}const o={nama,kelas,mapel:$('nMapel').value,nilai};if(editNilai>=0)dataNilai[editNilai]=o;else dataNilai.unshift(o);$('formNilaiBox').style.display='none';renderNilai();showToast('✅ Nilai tersimpan');});
-function renderNilai(){const tb=$('tbodyNilai');tb.innerHTML='';let l=dataNilai;if(role==='siswa')l=l.filter(n=>n.nama===namaLogin||n.kelas===kelasLogin);l.forEach(n=>{const idx=dataNilai.indexOf(n);tb.innerHTML+=`<tr><td><b>${n.nama}</b></td><td>${n.kelas}</td><td>${n.mapel}</td><td><b>${n.nilai}</b></td><td>${predikat(n.nilai)}</td><td>${role==='guru'?`<button class="btn btn-small btn-del" onclick="hapusNilai(${idx})">🗑️</button>`:'👀'}</td></tr>`;});const rata=l.length?Math.round(l.reduce((a,b)=>a+b.nilai,0)/l.length):0;$('statRata').textContent=rata;}
-function hapusNilai(i){if(confirm('Hapus nilai?')){dataNilai.splice(i,1);renderNilai();}}
+$('btnBukaNilai').addEventListener('click', function(){ $('formNilaiBox').style.display='block'; $('nSiswa').innerHTML = dataSiswa.map(function(s){ return '<option value="'+s[1]+'|'+s[2]+'">'+s[1]+' • '+s[2]+'</option>'; }).join(''); });
+$('btnBatalNilai').addEventListener('click', function(){ $('formNilaiBox').style.display='none'; });
+$('btnSimpanNilai').addEventListener('click', function(){
+  var parts=$('nSiswa').value.split('|'); var nilai=+$('nNilai').value;
+  if(isNaN(nilai)){ alert('Isi nilai!'); return; }
+  var o={nama:parts[0],kelas:parts[1],mapel:$('nMapel').value,nilai:nilai};
+  if(editNilai>=0) dataNilai[editNilai]=o; else dataNilai.unshift(o);
+  $('formNilaiBox').style.display='none'; renderNilai(); toast('✅ Nilai tersimpan');
+});
+function renderNilai(){
+  var tb=$('tbodyNilai'); tb.innerHTML='';
+  var list=dataNilai;
+  if(role==='siswa') list=list.filter(function(n){ return n.nama===namaLogin||n.kelas===kelasLogin; });
+  list.forEach(function(n){
+    var idx=dataNilai.indexOf(n);
+    tb.innerHTML += '<tr><td><b>'+n.nama+'</b></td><td>'+n.kelas+'</td><td>'+n.mapel+'</td><td><b>'+n.nilai+'</b></td><td>'+(role==='guru'?'<button class="btn btn-red btn-small" onclick="hapusNilai('+idx+')">🗑️</button>':'👀')+'</td></tr>';
+  });
+  var rata=list.length? Math.round(list.reduce(function(a,b){ return a+b.nilai; },0)/list.length) : 0;
+  $('statRata').textContent=rata;
+}
+function hapusNilai(i){ if(confirm('Hapus nilai?')){ dataNilai.splice(i,1); renderNilai(); } }
 
-function initChart(){if(chart1)chart1.destroy();if(chart2)chart2.destroy();chart1=new Chart($('chartTugas'),{type:'bar',data:{labels:['9A',[STRIPPED]
-// Inisialisasi awal - PASTIKAN tombol aktif
-pilihRole('guru'); gantiTab('login'); updateInfoAkun(); renderAll();
+function initChart(){
+  if(chart1) chart1.destroy(); if(chart2) chart2.destroy();
+  chart1=new Chart($('chartTugas'),{type:'bar',data:{labels:['9A',[STRIPPED]
+}
+pilihRole('guru'); gantiTab('login'); updateInfo(); renderAll();
 </script>
 </body>
 </html>
